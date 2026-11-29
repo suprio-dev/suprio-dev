@@ -3,77 +3,9 @@
 <img src="./suprio-header.svg" width="100%" alt="Animated header"/>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/light.svg">
-  <img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/dark.svg" width="100%" alt="Suprio Adhikary — Developer">
+  <source media="(max-width: 600px)" srcset="./profile-auto-mobile.svg">
+  <img src="./profile-auto.svg" width="100%" alt="Suprio's animated developer profile">
 </picture>
-
-<br><br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2500&pause=1000&color=22D3EE&center=true&vCenter=true&width=560&height=40&lines=%24+Hello%2C+I'm+Suprio+Adhikary;%24+Aspiring+MERN+Stack+Developer;%24+Currently+Learning+React;%24+Building.+Learning.+Shipping.">
-  <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2500&pause=1000&color=0369A1&center=true&vCenter=true&width=560&height=40&lines=%24+Hello%2C+I'm+Suprio+Adhikary;%24+Aspiring+MERN+Stack+Developer;%24+Currently+Learning+React;%24+Building.+Learning.+Shipping.">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2500&pause=1000&color=22D3EE&center=true&vCenter=true&width=560&height=40&lines=%24+Hello%2C+I'm+Suprio+Adhikary;%24+Aspiring+MERN+Stack+Developer;%24+Currently+Learning+React;%24+Building.+Learning.+Shipping." alt="Developer introduction">
-</picture>
-
-<br><br>
-
-<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/status.svg" width="260" alt="Open to collaboration">
-
-<br>
-
-### Aspiring MERN Stack Developer · Future DevOps Engineer
-
-*Build it. Automate it. Ship it.*
-
-<br>
-
-<a href="#console"><kbd>&nbsp;Console&nbsp;</kbd></a>
-<a href="#stack"><kbd>&nbsp;Stack&nbsp;</kbd></a>
-<a href="#skilltree"><kbd>&nbsp;Skill Tree&nbsp;</kbd></a>
-<a href="#opensource"><kbd>&nbsp;Open Source&nbsp;</kbd></a>
-<a href="#stats"><kbd>&nbsp;Stats&nbsp;</kbd></a>
-<a href="#connect"><kbd>&nbsp;Connect&nbsp;</kbd></a>
-
-<br><br>
-
-<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/marquee.svg" width="100%" alt="Scrolling tech stack">
-
-<br>
-
-<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/bots.svg" width="100%" alt="Coding bots typing away while bugs crawl by">
-
-</div>
-
-<br>
-
-<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/divider.svg" width="100%" alt="">
-
-<br>
-
-<a id="console"></a>
-
-## Developer Console
-
-<div align="center">
-
-<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/console.svg" width="85%" alt="Developer console: Suprio Adhikary, Kolkata, B.Tech CSE. Learning React, building the MERN stack, exploring backend and DevOps.">
-
-<br>
-
-**Hello, World! 👋**
-
-I'm a computer science undergraduate who enjoys turning ideas into working projects and understanding how software works under the hood.
-
-Currently, I'm learning **React** and strengthening my frontend development foundations. My next goal is to build full-stack applications with the MERN stack and gradually explore backend engineering and DevOps.
-
-I believe in understanding the logic behind a feature rather than simply making it work.
-
-</div>
-
-<br>
-
-<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/divider.svg" width="100%" alt="">
 
 <br>
 
@@ -84,22 +16,6 @@ I believe in understanding the logic behind a feature rather than simply making 
 <div align="center">
 
 <img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/stack.svg" width="80%" alt="Tech stack: HTML, CSS, JavaScript, Tailwind, React, Node.js, Express, MongoDB, Java, C, Git, GitHub, Vite, npm, Bash, VS Code, plus AI-assisted tools GitHub Copilot, CodeRabbit, Sourcery and SonarQube">
-
-</div>
-
-<br>
-
-<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/divider.svg" width="100%" alt="">
-
-<br>
-
-<a id="skilltree"></a>
-
-## Skill Tree
-
-<div align="center">
-
-<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/skill-tree.svg" width="85%" alt="Animated skill tree from HTML and CSS through React and MERN to DevOps">
 
 </div>
 
