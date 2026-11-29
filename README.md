@@ -31,13 +31,17 @@
 <a href="#console"><kbd>&nbsp;Console&nbsp;</kbd></a>
 <a href="#stack"><kbd>&nbsp;Stack&nbsp;</kbd></a>
 <a href="#skilltree"><kbd>&nbsp;Skill Tree&nbsp;</kbd></a>
-<a href="#workspace"><kbd>&nbsp;Open Source&nbsp;</kbd></a>
+<a href="#opensource"><kbd>&nbsp;Open Source&nbsp;</kbd></a>
 <a href="#stats"><kbd>&nbsp;Stats&nbsp;</kbd></a>
 <a href="#connect"><kbd>&nbsp;Connect&nbsp;</kbd></a>
 
 <br><br>
 
 <img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/marquee.svg" width="100%" alt="Scrolling tech stack">
+
+<br>
+
+<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/bots.svg" width="100%" alt="Coding bots typing away while bugs crawl by">
 
 </div>
 
@@ -105,13 +109,13 @@ I believe in understanding the logic behind a feature rather than simply making 
 
 <br>
 
-<a id="workspace"></a>
+<a id="opensource"></a>
 
 ## Open Source Journey
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/open-source-journey.svg" width="85%" alt="Open source journey">
+<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/open-source-journey.svg" width="85%" alt="Open source journey 2026 to 2027: contributing to WOCS and SWoC now; ELUSOC and GSSoC upcoming; Hacktoberfest planned after GSSoC.">
 
 </div>
 
@@ -123,11 +127,11 @@ I believe in understanding the logic behind a feature rather than simply making 
 
 <a id="stats"></a>
 
-## GitHub Contribution City & Telemetry
+## GitHub Contribution Log
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/stats-city.svg" width="90%" alt="3D Contribution City: 508 contributions, 60-day current streak, and full GitHub activity radar">
+<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/stats-city.svg" width="85%" alt="3D contribution city: every day of the last months as a skyline bar, with the current streak, activity radar, top languages, stars and forks.">
 
 </div>
 
