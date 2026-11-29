@@ -39,10 +39,6 @@
 
 <img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/marquee.svg" width="100%" alt="Scrolling tech stack">
 
-<br>
-
-<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/bots.svg" width="100%" alt="Coding bots typing away while bugs crawl by">
-
 </div>
 
 <br>
@@ -125,19 +121,13 @@ I believe in understanding the logic behind a feature rather than simply making 
 
 <br>
 
-## GitHub Contribution Log
+<a id="stats"></a>
+
+## GitHub Contribution City & Telemetry
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/stats-streak.svg" width="85%" alt="Total contributions, current streak and longest streak">
-
-<br>
-
-<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/stats-heatmap.svg" width="85%" alt="Animated contribution heatmap for the last year">
-
-<br>
-
-<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/stats-runner.svg" width="85%" alt="Contribution graph of the last 90 days with a bot running along it, collecting the best days">
+<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/stats-city.svg" width="90%" alt="3D Contribution City: 508 contributions, 60-day current streak, and full GitHub activity radar">
 
 </div>
 
