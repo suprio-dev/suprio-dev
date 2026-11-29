@@ -9,6 +9,10 @@
 
 <br>
 
+<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/divider.svg" width="100%" alt="">
+
+<br>
+
 <a id="stack"></a>
 
 ## Technology Stack
