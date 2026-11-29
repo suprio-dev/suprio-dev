@@ -517,11 +517,11 @@ def city_svg(days, cur, best, extra):
     # ---------------- mini stats (top-left, over the empty back corner)
     active = sum(1 for _, c in window if c > 0); tot_w = sum(c for _, c in window)
     mini = [("ACTIVE DAYS", f"{active}", "#22D3EE"), ("BEST DAY", f"{maxc}", "#FBBF24"), ("AVG / ACTIVE DAY", f"{tot_w/active:.1f}" if active else "0", "#34D399")]
+    xx = 28
     for i, (lab, val, col) in enumerate(mini):
-        y = 112 + i * 58
-        S.append(f'<g class="rise" style="animation-delay:{.4 + i * .15}s"><text x="28" y="{y}" font-size="9.5" letter-spacing="2" fill="#64748B">{lab}</text>'
-                 f'<text x="28" y="{y+28}" font-size="28" font-weight="800" fill="{col}">{val}</text>'
-                 f'<rect x="28" y="{y+36}" width="26" height="2.5" rx="1.2" fill="{col}" opacity=".7"/></g>')
+        S.append(f'<g class="rise" style="animation-delay:{.4 + i * .15}s"><text x="{xx}" y="84" font-size="9.5" letter-spacing="1.5" fill="#64748B">{lab}</text>'
+                 f'<text x="{xx + len(lab) * 7.4 + 8:.0f}" y="85" font-size="17" font-weight="800" fill="{col}">{val}</text></g>')
+        xx += len(lab) * 7.4 + 8 + len(val) * 10.5 + 26
     # ---------------- floor glow + month labels
     fp = [P(0, 0), P(ncol, 0), P(ncol, 7), P(0, 7)]
     S.append(f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in fp)}" fill="#22D3EE" opacity=".16" filter="url(#blur)"/>')
@@ -552,10 +552,10 @@ def city_svg(days, cur, best, extra):
     tp = tops.get((tci, tr))
     tx, ty = (tp[1] if tp else P(tci + .5, tr + .5, 1))
     S.append(f'<g class="fade" style="animation-delay:2.2s"><ellipse class="pulse" cx="{tx:.1f}" cy="{ty:.1f}" rx="9" ry="4.5" fill="none" stroke="#22D3EE" stroke-width="1.5"/>'
-             f'<line x1="{tx:.1f}" y1="{ty-4:.1f}" x2="{tx+22:.1f}" y2="{ty-26:.1f}" stroke="#22D3EE" stroke-opacity=".6"/>'
-             f'<text x="{tx+25:.1f}" y="{ty-27:.1f}" font-size="10.5" font-weight="700" fill="#22D3EE" stroke="#060B16" stroke-width="3" paint-order="stroke">today</text></g>')
+             f'<line x1="{tx:.1f}" y1="{ty+4:.1f}" x2="{tx+20:.1f}" y2="{ty+24:.1f}" stroke="#22D3EE" stroke-opacity=".6"/>'
+             f'<text x="{tx+24:.1f}" y="{ty+31:.1f}" font-size="10.5" font-weight="700" fill="#22D3EE" stroke="#060B16" stroke-width="3" paint-order="stroke">today</text></g>')
     # ---------------- level legend
-    lx = 420
+    lx = 340
     S.append(f'<text x="{lx}" y="520" text-anchor="end" font-size="10" fill="#64748B">less</text>')
     for i in range(5):
         col = '#0F1B30' if i == 0 else mixc('#0E1A2E', time_color(.62), .5 + .5 * (i / 4))
@@ -568,7 +568,7 @@ def city_svg(days, cur, best, extra):
     axes = [("Commit", extra.get("commits")), ("Issue", extra.get("issues")), ("PullReq", extra.get("prs")), ("Review", extra.get("reviews")), ("Repo", extra.get("repos"))]
     ang = [-90 + i * 72 for i in range(5)]
     pt = lambda i, rr: (cx + rr * math.cos(math.radians(ang[i])), cy + rr * math.sin(math.radians(ang[i])))
-    rad = [f'<text x="{cx}" y="74" text-anchor="middle" font-size="9.5" letter-spacing="2" fill="#64748B">ACTIVITY MIX</text>']
+    rad = [f'<text x="{cx}" y="58" text-anchor="middle" font-size="9.5" letter-spacing="2" fill="#64748B">ACTIVITY MIX</text>']
     for j in range(1, 6):
         rad.append(f'<polygon points="{" ".join(f"{pt(i, R*j/5)[0]:.1f},{pt(i, R*j/5)[1]:.1f}" for i in range(5))}" fill="{"#0B1626" if j == 5 else "none"}" fill-opacity=".6" stroke="#243350" stroke-dasharray="3 4"/>')
     for i in range(5):
