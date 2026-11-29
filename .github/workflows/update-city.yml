@@ -1,39 +1,43 @@
-name: Update Contribution City Daily
+name: Update profile stats
 
 on:
   schedule:
-    - cron: "15 0 * * *" # Runs daily at 00:15 UTC
-  workflow_dispatch: # Allows manual run from the Actions tab anytime
+    - cron: "30 18 * * *"      # every day at 00:00 IST (18:30 UTC)
+  workflow_dispatch:            # lets you run it manually from the Actions tab
+  push:
+    paths:
+      - "scripts/generate_stats.py"
 
 permissions:
   contents: write
 
 jobs:
-  build-city:
+  stats:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Fetch GitHub telemetry & build stats-city.svg
+      - name: Generate animated stats SVGs
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_USERNAME: "suprio-dev"
-        run: python scripts/generate_city.py
+          GH_USER: suprio-dev
+          # Optional: add a repo secret named STATS_TOKEN (a classic PAT with
+          # read:user) to also count private contributions. Otherwise the
+          # built-in token is used (public data only).
+          GH_TOKEN: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
+        run: python scripts/generate_stats.py
 
-      - name: Commit and push updated stats-city.svg
+      - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add stats-city.svg
-          if git diff --staged --quiet; then
-            echo "No telemetry changes today."
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
           else
-            git commit -m "chore(telemetry): sync daily contribution city for suprio-dev"
+            git commit -m "chore: update profile stats"
             git push
           fi
