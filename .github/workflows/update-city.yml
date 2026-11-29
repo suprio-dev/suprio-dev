@@ -1,0 +1,39 @@
+name: Update Contribution City Daily
+
+on:
+  schedule:
+    - cron: "15 0 * * *" # Runs daily at 00:15 UTC
+  workflow_dispatch: # Allows manual run from the Actions tab anytime
+
+permissions:
+  contents: write
+
+jobs:
+  build-city:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch GitHub telemetry & build stats-city.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USERNAME: "suprio-dev"
+        run: python scripts/generate_city.py
+
+      - name: Commit and push updated stats-city.svg
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats-city.svg
+          if git diff --staged --quiet; then
+            echo "No telemetry changes today."
+          else
+            git commit -m "chore(telemetry): sync daily contribution city for suprio-dev"
+            git push
+          fi
