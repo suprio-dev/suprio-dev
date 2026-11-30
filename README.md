@@ -35,7 +35,11 @@
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/assets/open-source-journey.svg" width="85%" alt="Open source journey 2026 to 2027: contributing to WOCS and SWoC now; ELUSOC and GSSoC upcoming; Hacktoberfest planned after GSSoC.">
+<img
+  src="assets/open-source-journey.svg"
+  width="100%"
+  alt="Suprio's animated open source journey featuring WOCS, SWoC, GSSoC, and Hacktoberfest"
+/>
 
 </div>
 
@@ -51,7 +55,7 @@
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/assets/stats-city.svg" width="85%" alt="3D contribution city: every day of the last months as a skyline bar, with the current streak, activity radar, top languages, stars and forks.">
+<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/assets/stats-city.svg" width="100%" alt="3D contribution city: every day of the last months as a skyline bar, with the current streak, activity radar, top languages, stars and forks.">
 
 </div>
 
@@ -67,7 +71,7 @@
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/assets/connect.svg" width="85%" alt="Open to Collaboration. I'm always interested in connecting with fellow developers, contributing to open source, learning from the community, and building meaningful projects together. Currently interested in: Open Source, Collaboration, Learning Together.">
+<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/assets/connect.svg" width="100%" alt="Open to Collaboration. I'm always interested in connecting with fellow developers, contributing to open source, learning from the community, and building meaningful projects together. Currently interested in: Open Source, Collaboration, Learning Together.">
 
 <br>
 
