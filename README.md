@@ -1,15 +1,15 @@
 <div align="center">
 
-<img src="./suprio-header.svg" width="100%" alt="Animated header"/>
+<img src="./assets/suprio-header.svg" width="100%" alt="Animated header"/>
 
 <picture>
-  <source media="(max-width: 600px)" srcset="./profile-auto-mobile.svg">
-  <img src="./profile-auto.svg" width="100%" alt="Suprio's animated developer profile">
+  <source media="(max-width: 600px)" srcset="./assets/profile-auto-mobile.svg">
+  <img src="./assets/profile-auto.svg" width="100%" alt="Suprio's animated developer profile">
 </picture>
 
 <br>
 
-<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/divider.svg" width="100%" alt="">
+<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/assets/divider.svg" width="100%" alt="">
 
 <br>
 
@@ -19,13 +19,13 @@
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/stack.svg" width="80%" alt="Tech stack: HTML, CSS, JavaScript, Tailwind, React, Node.js, Express, MongoDB, Java, C, Git, GitHub, Vite, npm, Bash, VS Code, plus AI-assisted tools GitHub Copilot, CodeRabbit, Sourcery and SonarQube">
+<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/assets/stack.svg" width="80%" alt="Tech stack: HTML, CSS, JavaScript, Tailwind, React, Node.js, Express, MongoDB, Java, C, Git, GitHub, Vite, npm, Bash, VS Code, plus AI-assisted tools GitHub Copilot, CodeRabbit, Sourcery and SonarQube">
 
 </div>
 
 <br>
 
-<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/divider.svg" width="100%" alt="">
+<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/assets/divider.svg" width="100%" alt="">
 
 <br>
 
@@ -35,13 +35,13 @@
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/open-source-journey.svg" width="85%" alt="Open source journey 2026 to 2027: contributing to WOCS and SWoC now; ELUSOC and GSSoC upcoming; Hacktoberfest planned after GSSoC.">
+<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/assets/open-source-journey.svg" width="85%" alt="Open source journey 2026 to 2027: contributing to WOCS and SWoC now; ELUSOC and GSSoC upcoming; Hacktoberfest planned after GSSoC.">
 
 </div>
 
 <br>
 
-<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/divider.svg" width="100%" alt="">
+<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/assets/divider.svg" width="100%" alt="">
 
 <br>
 
@@ -51,13 +51,13 @@
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/stats-city.svg" width="85%" alt="3D contribution city: every day of the last months as a skyline bar, with the current streak, activity radar, top languages, stars and forks.">
+<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/assets/stats-city.svg" width="85%" alt="3D contribution city: every day of the last months as a skyline bar, with the current streak, activity radar, top languages, stars and forks.">
 
 </div>
 
 <br>
 
-<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/divider.svg" width="100%" alt="">
+<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/assets/divider.svg" width="100%" alt="">
 
 <br>
 
@@ -67,23 +67,23 @@
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/connect.svg" width="85%" alt="Open to Collaboration. I'm always interested in connecting with fellow developers, contributing to open source, learning from the community, and building meaningful projects together. Currently interested in: Open Source, Collaboration, Learning Together.">
+<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/assets/connect.svg" width="85%" alt="Open to Collaboration. I'm always interested in connecting with fellow developers, contributing to open source, learning from the community, and building meaningful projects together. Currently interested in: Open Source, Collaboration, Learning Together.">
 
 <br>
 
-<a href="mailto:suprioadhikary802@gmail.com"><img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/contact-btn.svg" width="190" alt="Email me"></a>
+<a href="mailto:suprioadhikary802@gmail.com"><img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/assets/contact-btn.svg" width="190" alt="Email me"></a>
 
 <br><br>
 
-<a href="https://github.com/suprio-dev"><img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/social-github.svg" width="52" alt="GitHub" title="GitHub"></a>
+<a href="https://github.com/suprio-dev"><img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/assets/social-github.svg" width="52" alt="GitHub" title="GitHub"></a>
 &nbsp;
-<a href="https://www.linkedin.com/in/suprio-adhikary-7a0a263b0"><img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/social-linkedin.svg" width="52" alt="LinkedIn" title="LinkedIn"></a>
+<a href="https://www.linkedin.com/in/suprio-adhikary-7a0a263b0"><img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/assets/social-linkedin.svg" width="52" alt="LinkedIn" title="LinkedIn"></a>
 &nbsp;
-<a href="https://www.instagram.com/suprioadhikary_07"><img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/social-instagram.svg" width="52" alt="Instagram" title="Instagram"></a>
+<a href="https://www.instagram.com/suprioadhikary_07"><img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/assets/social-instagram.svg" width="52" alt="Instagram" title="Instagram"></a>
 &nbsp;
-<a href="https://x.com/suprio_a84633"><img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/social-x.svg" width="52" alt="X" title="X"></a>
+<a href="https://x.com/suprio_a84633"><img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/assets/social-x.svg" width="52" alt="X" title="X"></a>
 &nbsp;
-<a href="mailto:suprioadhikary802@gmail.com"><img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/social-gmail.svg" width="52" alt="Email" title="Email"></a>
+<a href="mailto:suprioadhikary802@gmail.com"><img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/assets/social-gmail.svg" width="52" alt="Email" title="Email"></a>
 
 <br><br>
 
@@ -95,6 +95,6 @@
 
 <br>
 
-<img src="./suprio-footer.svg" width="100%" alt="Animated footer"/>
+<img src="./assets/suprio-footer.svg" width="100%" alt="Animated footer"/>
 
 </div>
