@@ -1,12 +1,14 @@
+
 name: Update profile stats
 
 on:
   schedule:
-    - cron: "30 18 * * *"      # every day at 00:00 IST (18:30 UTC)
-  workflow_dispatch:            # lets you run it manually from the Actions tab
+    - cron: "30 18 * * *" # Daily at 00:00 IST (18:30 UTC)
+  workflow_dispatch:
   push:
     paths:
       - "scripts/generate_stats.py"
+      - ".github/workflows/update-stats.yml"
 
 permissions:
   contents: write
@@ -14,27 +16,29 @@ permissions:
 jobs:
   stats:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Generate animated stats SVGs
+      - name: Generate animated stats SVG
         env:
           GH_USER: suprio-dev
-          # Optional: add a repo secret named STATS_TOKEN (a classic PAT with
-          # read:user) to also count private contributions. Otherwise the
-          # built-in token is used (public data only).
           GH_TOKEN: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
         run: python scripts/generate_stats.py
 
-      - name: Commit changes
+      - name: Commit updated SVG
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add assets/stats-city.svg
+
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
