@@ -19,7 +19,7 @@
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/assets/stack.svg" width="80%" alt="Tech stack: HTML, CSS, JavaScript, Tailwind, React, Node.js, Express, MongoDB, Java, C, Git, GitHub, Vite, npm, Bash, VS Code, GitHub Actions, plus AI-assisted tools GitHub Copilot, CodeRabbit, Sourcery and SonarQube">
+<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/assets/stack.svg" width="80%" alt="Tech stack: HTML, CSS, JavaScript, Tailwind, React, Node.js, Express, MongoDB, Java, C, Git, GitHub, Vite, npm, Bash, VS Code and GitHub Actions; AI tools: ChatGPT, Claude, DeepSeek and GitHub Copilot; deployment: GitHub Pages, Vercel and Netlify">
 
 </div>
 
