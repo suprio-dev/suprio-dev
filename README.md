@@ -1,3 +1,4 @@
+
 <div align="center">
 
 <img src="./assets/suprio-header.svg" width="100%" alt="Animated header"/>
@@ -40,6 +41,36 @@
   width="100%"
   alt="Suprio's animated open source journey featuring WOCS, SWoC, GSSoC, and Hacktoberfest"
 />
+
+</div>
+
+<br>
+
+<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/assets/divider.svg" width="100%" alt="">
+
+<br>
+
+<a id="contributions"></a>
+
+## Contribution Activity
+
+<div align="center">
+
+<picture>
+  <source
+    media="(prefers-color-scheme: dark)"
+    srcset="https://raw.githubusercontent.com/suprio-dev/suprio-dev/output/github-snake-dark.svg"
+  />
+  <source
+    media="(prefers-color-scheme: light)"
+    srcset="https://raw.githubusercontent.com/suprio-dev/suprio-dev/output/github-snake.svg"
+  />
+  <img
+    src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/output/github-snake.svg"
+    width="100%"
+    alt="Animated GitHub Contribution Snake"
+  />
+</picture>
 
 </div>
 
