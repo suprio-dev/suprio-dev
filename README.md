@@ -49,22 +49,6 @@
 
 <br>
 
-<a id="stats"></a>
-
-## GitHub Contribution Log
-
-<div align="center">
-
-<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/assets/stats-city.svg" width="100%" alt="3D contribution city: every day of the last months as a skyline bar, with the current streak, activity radar, top languages, stars and forks.">
-
-</div>
-
-<br>
-
-<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/assets/divider.svg" width="100%" alt="">
-
-<br>
-
 <a id="connect"></a>
 
 ## Let's Connect
