@@ -94,7 +94,7 @@
     <text y="46" text-anchor="middle" font-family="JetBrains Mono, Consolas, Menlo, monospace" font-size="11.5" font-weight="700" fill="#64748B">C</text>
   </g></g></g>
 <text x="400" y="282" text-anchor="middle" font-family="JetBrains Mono, Consolas, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="2" fill="#0891B2">TOOLS &amp; WORKFLOW</text><line x1="260" y1="278" x2="338" y2="278" stroke="#22D3EE" stroke-opacity="0.35"/><line x1="462" y1="278" x2="540" y2="278" stroke="#22D3EE" stroke-opacity="0.35"/>
-<g transform="translate(100,332)"><g>
+<g transform="translate(50,332)"><g>
   <animateTransform attributeName="transform" type="scale" values="0;0;1.15;1" keyTimes="0;0.7105;0.8684;1" dur="1.9s" fill="freeze"/>
   <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3.2s" begin="2.10s" repeatCount="indefinite"/>
     <clipPath id="t10"><rect x="-30" y="-30" width="60" height="60" rx="15"/></clipPath>
@@ -103,7 +103,7 @@
     <g clip-path="url(#t10)"><rect x="-70" y="-40" width="14" height="80" fill="#fff" opacity="0.3" transform="rotate(20)"><animate attributeName="x" values="-70;70;70" keyTimes="0;0.25;1" dur="5s" begin="3.50s" repeatCount="indefinite"/></rect></g>
     <text y="46" text-anchor="middle" font-family="JetBrains Mono, Consolas, Menlo, monospace" font-size="11.5" font-weight="700" fill="#64748B">Git</text>
   </g></g></g>
-<g transform="translate(200,332)"><g>
+<g transform="translate(150,332)"><g>
   <animateTransform attributeName="transform" type="scale" values="0;0;1.15;1" keyTimes="0;0.7277;0.8762;1" dur="2.02s" fill="freeze"/>
   <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3.2s" begin="1.67s" repeatCount="indefinite"/>
     <clipPath id="t11"><rect x="-30" y="-30" width="60" height="60" rx="15"/></clipPath>
@@ -112,7 +112,7 @@
     <g clip-path="url(#t11)"><rect x="-70" y="-40" width="14" height="80" fill="#fff" opacity="0.3" transform="rotate(20)"><animate attributeName="x" values="-70;70;70" keyTimes="0;0.25;1" dur="5s" begin="3.85s" repeatCount="indefinite"/></rect></g>
     <text y="46" text-anchor="middle" font-family="JetBrains Mono, Consolas, Menlo, monospace" font-size="11.5" font-weight="700" fill="#64748B">GitHub</text>
   </g></g></g>
-<g transform="translate(300,332)"><g>
+<g transform="translate(250,332)"><g>
   <animateTransform attributeName="transform" type="scale" values="0;0;1.15;1" keyTimes="0;0.743;0.8832;1" dur="2.14s" fill="freeze"/>
   <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3.2s" begin="1.24s" repeatCount="indefinite"/>
     <clipPath id="t12"><rect x="-30" y="-30" width="60" height="60" rx="15"/></clipPath>
@@ -121,7 +121,7 @@
     <g clip-path="url(#t12)"><rect x="-70" y="-40" width="14" height="80" fill="#fff" opacity="0.3" transform="rotate(20)"><animate attributeName="x" values="-70;70;70" keyTimes="0;0.25;1" dur="5s" begin="4.20s" repeatCount="indefinite"/></rect></g>
     <text y="46" text-anchor="middle" font-family="JetBrains Mono, Consolas, Menlo, monospace" font-size="11.5" font-weight="700" fill="#64748B">Vite</text>
   </g></g></g>
-<g transform="translate(400,332)"><g>
+<g transform="translate(350,332)"><g>
   <animateTransform attributeName="transform" type="scale" values="0;0;1.15;1" keyTimes="0;0.7566;0.8894;1" dur="2.26s" fill="freeze"/>
   <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3.2s" begin="0.81s" repeatCount="indefinite"/>
     <clipPath id="t13"><rect x="-30" y="-30" width="60" height="60" rx="15"/></clipPath>
@@ -130,7 +130,7 @@
     <g clip-path="url(#t13)"><rect x="-70" y="-40" width="14" height="80" fill="#fff" opacity="0.3" transform="rotate(20)"><animate attributeName="x" values="-70;70;70" keyTimes="0;0.25;1" dur="5s" begin="4.55s" repeatCount="indefinite"/></rect></g>
     <text y="46" text-anchor="middle" font-family="JetBrains Mono, Consolas, Menlo, monospace" font-size="11.5" font-weight="700" fill="#64748B">npm</text>
   </g></g></g>
-<g transform="translate(500,332)"><g>
+<g transform="translate(450,332)"><g>
   <animateTransform attributeName="transform" type="scale" values="0;0;1.15;1" keyTimes="0;0.7689;0.895;1" dur="2.38s" fill="freeze"/>
   <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3.2s" begin="0.38s" repeatCount="indefinite"/>
     <clipPath id="t14"><rect x="-30" y="-30" width="60" height="60" rx="15"/></clipPath>
@@ -139,7 +139,7 @@
     <g clip-path="url(#t14)"><rect x="-70" y="-40" width="14" height="80" fill="#fff" opacity="0.3" transform="rotate(20)"><animate attributeName="x" values="-70;70;70" keyTimes="0;0.25;1" dur="5s" begin="4.90s" repeatCount="indefinite"/></rect></g>
     <text y="46" text-anchor="middle" font-family="JetBrains Mono, Consolas, Menlo, monospace" font-size="11.5" font-weight="700" fill="#64748B">Bash</text>
   </g></g></g>
-<g transform="translate(600,332)"><g>
+<g transform="translate(550,332)"><g>
   <animateTransform attributeName="transform" type="scale" values="0;0;1.15;1" keyTimes="0;0.78;0.9;1" dur="2.5s" fill="freeze"/>
   <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3.2s" begin="3.15s" repeatCount="indefinite"/>
     <clipPath id="t15"><rect x="-30" y="-30" width="60" height="60" rx="15"/></clipPath>
@@ -148,7 +148,7 @@
     <g clip-path="url(#t15)"><rect x="-70" y="-40" width="14" height="80" fill="#fff" opacity="0.3" transform="rotate(20)"><animate attributeName="x" values="-70;70;70" keyTimes="0;0.25;1" dur="5s" begin="0.25s" repeatCount="indefinite"/></rect></g>
     <text y="46" text-anchor="middle" font-family="JetBrains Mono, Consolas, Menlo, monospace" font-size="11.5" font-weight="700" fill="#64748B">VS Code</text>
   </g></g></g>
-<g transform="translate(700,332)"><g>
+<g transform="translate(650,332)"><g>
   <animateTransform attributeName="transform" type="scale" values="0;0;1.15;1" keyTimes="0;0.79;0.91;1" dur="2.62s" fill="freeze"/>
   <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3.2s" begin="2.75s" repeatCount="indefinite"/>
     <clipPath id="t16"><rect x="-30" y="-30" width="60" height="60" rx="15"/></clipPath>
@@ -159,6 +159,15 @@
     </g>
     <g clip-path="url(#t16)"><rect x="-70" y="-40" width="14" height="80" fill="#fff" opacity="0.3" transform="rotate(20)"><animate attributeName="x" values="-70;70;70" keyTimes="0;0.25;1" dur="5s" begin="5.25s" repeatCount="indefinite"/></rect></g>
     <text y="46" text-anchor="middle" font-family="JetBrains Mono, Consolas, Menlo, monospace" font-size="11.5" font-weight="700" fill="#64748B">Actions</text>
+  </g></g></g>
+<g transform="translate(750,332)"><g>
+  <animateTransform attributeName="transform" type="scale" values="0;0;1.15;1" keyTimes="0;0.7948;0.9104;1" dur="2.68s" fill="freeze"/>
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="3.2s" begin="2.32s" repeatCount="indefinite"/>
+    <clipPath id="t24"><rect x="-30" y="-30" width="60" height="60" rx="15"/></clipPath>
+    <rect x="-30" y="-30" width="60" height="60" rx="15" fill="#5A29E4" fill-opacity="0.13" stroke="#5A29E4" stroke-opacity="0.75" stroke-width="1.8"/>
+    <g><path d="M11.0683 2.89968V22.2973l-2.11399 1.70265V7.8638H4.975l6.0933-4.96412zM14.93426 0v15.76724H19.025l-6.20044 5.08865V1.4689L14.93426 0z" transform="translate(-16.8,-16.8) scale(1.4)" fill="#5A29E4"/></g>
+    <g clip-path="url(#t24)"><rect x="-70" y="-40" width="14" height="80" fill="#fff" opacity="0.3" transform="rotate(20)"><animate attributeName="x" values="-70;70;70" keyTimes="0;0.25;1" dur="5s" begin="5.62s" repeatCount="indefinite"/></rect></g>
+    <text y="46" text-anchor="middle" font-family="JetBrains Mono, Consolas, Menlo, monospace" font-size="11.5" font-weight="700" fill="#64748B">Axios</text>
   </g></g></g>
 <g transform="translate(250,420)"><g>
   <animateTransform attributeName="transform" type="scale" values="0;0;1.15;1" keyTimes="0;0.80;0.91;1" dur="2.74s" fill="freeze"/>
@@ -224,4 +233,4 @@
     <g clip-path="url(#t23)"><rect x="-70" y="-40" width="14" height="80" fill="#fff" opacity="0.3" transform="rotate(20)"><animate attributeName="x" values="-70;70;70" keyTimes="0;0.25;1" dur="5s" begin="7.70s" repeatCount="indefinite"/></rect></g>
     <text y="46" text-anchor="middle" font-family="JetBrains Mono, Consolas, Menlo, monospace" font-size="11.5" font-weight="700" fill="#64748B">Netlify</text>
   </g></g></g>
-</svg>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjZTQwZmNhMy1hY2NjLTQyZmEtOTlkOC05ZWE3Njk2OGRhM2IAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaJlKBXEHi9J4U5hJIzyRZSgAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0MTFmNWEyMi1lZTQ3LTQ0ODgtODA3Zi1mZTZkYjVjMTVhOTVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNomd/vjzULiiVMZrPhgLKCAwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggK5451Xl6RtzIVC3vXzapOjCRKK1vFUlq8k3gqN6QlSekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLyxVw09ZeoVsP4u6uYdTlkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIPXQE9UENPy8y3LWgtz5FIg2TkKVV/g4k8iFHkorCHS8ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GaN3Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmNlNDBmY2EzLWFjY2MtNDJmYS05OWQ4LTllYTc2OTY4ZGEzYi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjJiMzhmODhmLTQ0OTQtNDBkYi04YjE4LTA5NzkwZWE5ZTE0ZXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCArnjnVeXpG3MhULe9fNqk6MJEorW8VSWryTeCo3pCVJ6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg4DECpRONun3YjojCfvoYTrDwtV5+FNCO5PxJhmoPoCmiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggUKbyNuHc+mqWJAn3Nxad3X0IMAkZC+OKGGaVW+AjcgJ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQAahUqh08/hqMcQzq/dvPun3m6xvPqbWeqfHyTUBWNLDdvjlT8N50u8eoDpecZ2TI8t0KbaUK/Lwq4/cXvC1kD8=</c2pa:manifest></metadata></svg>
