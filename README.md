@@ -4,9 +4,8 @@
 <img src="./assets/suprio-header.svg" width="100%" alt="Animated header"/>
 
 <picture>
-  <source media="(max-width: 600px)" srcset="./assets/profile-auto-mobile.svg">
-  <source media="(min-width: 601px)" srcset="./assets/profile-auto.svg">
-  <img src="./assets/profile-auto.svg" width="100%" alt="Suprio's animated developer profile">
+  <source media="(max-width: 600px)" srcset="assets/profile-auto-mobile.svg">
+  <img src="assets/profile-auto.svg" alt="Suprio's personal terminal" width="100%">
 </picture>
 
 <br>
