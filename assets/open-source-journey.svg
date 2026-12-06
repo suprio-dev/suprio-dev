@@ -1,232 +1,238 @@
-
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="430" viewBox="0 0 1000 430" role="img" aria-labelledby="title desc" xmlns:c2pa="http://c2pa.org/manifest">
   <title id="title">Suprio Adhikary — Open Source Journey</title>
-  <desc id="desc">Animated open source journey featuring current contributions to Winter of Code Social and SWoC, with GSSoC and Hacktoberfest upcoming.</desc>
+  <desc id="desc">Animated open source roadmap. Currently contributing to Winter of Code Social and Social Winter of Code, with GirlScript Summer of Code and Hacktoberfest upcoming.</desc>
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#080d18"/>
-      <stop offset="100%" stop-color="#111827"/>
+      <stop offset="0%" stop-color="#070b16"/>
+      <stop offset="55%" stop-color="#0d1426"/>
+      <stop offset="100%" stop-color="#140f2b"/>
     </linearGradient>
 
     <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="50%" stop-color="#818cf8"/>
+      <stop offset="55%" stop-color="#818cf8"/>
       <stop offset="100%" stop-color="#22d3ee"/>
     </linearGradient>
 
-    <filter id="glow">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
+    <linearGradient id="activePath" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="380" y2="0">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+
+    <radialGradient id="orbA" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity=".28"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbB" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity=".25"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="7"/>
     </filter>
 
+    <path id="activeRoute" d="M60 260 C100 260 110 260 150 260 C260 260 270 190 380 190"/>
+
     <style>
-      .mono {
-        font-family: 'Fira Code', 'Consolas', monospace;
-      }
+      .mono { font-family: 'Fira Code','JetBrains Mono',Consolas,'Courier New',monospace; }
+      .title { font-size: 28px; font-weight: 700; fill: url(#accent); }
+      .sub { font-size: 12.5px; fill: #94a3b8; }
+      .prompt { font-size: 11px; fill: #38bdf8; }
+      .chip-on { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; fill: #67e8f9; }
+      .chip-up { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; fill: #a5b4fc; }
+      .name { font-size: 17px; font-weight: 700; fill: #f1f5f9; }
+      .detail { font-size: 10.5px; fill: #94a3b8; }
 
-      .muted {
-        fill: #8293aa;
-      }
+      .card-on { fill: #0e1a30; stroke: #1f5a7d; stroke-width: 1.2; }
+      .card-up { fill: #0f1226; stroke: #3d3f86; stroke-width: 1.2; stroke-dasharray: 4 4; }
 
-      .title {
-        fill: #f1f5f9;
-        font-size: 25px;
-        font-weight: 700;
-      }
-
-      .subtitle {
-        fill: #94a3b8;
-        font-size: 13px;
-      }
-
-      .name {
-        fill: #e2e8f0;
-        font-size: 17px;
-        font-weight: 700;
-      }
-
-      .detail {
-        fill: #94a3b8;
-        font-size: 11px;
-      }
-
-      .status {
-        font-size: 10px;
-        font-weight: 700;
-        letter-spacing: 1px;
-      }
-
-      .current {
-        fill: #67e8f9;
-      }
-
-      .upcoming {
-        fill: #a5b4fc;
-      }
-
-      .node {
-        fill: #0b1220;
-        stroke: #38bdf8;
-        stroke-width: 2;
-      }
-
+      .twinkle { fill: #cbd5e1; animation: twinkle 3s ease-in-out infinite; }
       .pulse {
-        fill: none;
-        stroke: #38bdf8;
-        stroke-width: 2;
-        opacity: 0;
-        transform-box: fill-box;
-        transform-origin: center;
-        animation: pulse 2.4s ease-out infinite;
+        fill: none; stroke: #38bdf8; stroke-width: 2; opacity: 0;
+        transform-box: fill-box; transform-origin: center;
+        animation: pulse 2.6s ease-out infinite;
       }
+      .flow { animation: flow 1.6s linear infinite; }
+      .float { animation: float 5s ease-in-out infinite; }
+      .rise { animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
+      .blink { animation: blink 1s steps(2,start) infinite; }
+      .fill-grow { transform-box: fill-box; transform-origin: left center; animation: grow 2s cubic-bezier(.2,.8,.2,1) .6s both; }
 
-      .pulse.delay {
-        animation-delay: 1.2s;
-      }
+      .r1 { animation-delay: .1s; } .r2 { animation-delay: .3s; }
+      .r3 { animation-delay: .5s; } .r4 { animation-delay: .7s; }
 
-      .track {
-        stroke: #263449;
-        stroke-width: 3;
-        stroke-linecap: round;
-      }
-
-      .moving-line {
-        stroke: url(#accent);
-        stroke-width: 3;
-        stroke-linecap: round;
-        stroke-dasharray: 18 420;
-        animation: travel 5s linear infinite;
-      }
-
-      .spark {
-        fill: #67e8f9;
-        filter: url(#glow);
-        animation: blink 1.8s ease-in-out infinite;
-      }
-
-      .fade-in {
-        animation: fadeIn 1s ease both;
-      }
-
-      .d1 { animation-delay: .15s; }
-      .d2 { animation-delay: .35s; }
-      .d3 { animation-delay: .55s; }
-      .d4 { animation-delay: .75s; }
-
-      @keyframes pulse {
-        0% { opacity: .7; transform: scale(.7); }
-        100% { opacity: 0; transform: scale(2.4); }
-      }
-
-      @keyframes travel {
-        from { stroke-dashoffset: 0; }
-        to { stroke-dashoffset: -438; }
-      }
-
-      @keyframes blink {
-        0%, 100% { opacity: .4; }
-        50% { opacity: 1; }
-      }
-
-      @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(8px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
+      @keyframes twinkle { 0%,100% { opacity: .15; } 50% { opacity: .9; } }
+      @keyframes pulse { 0% { opacity: .75; transform: scale(.7); } 100% { opacity: 0; transform: scale(2.6); } }
+      @keyframes flow { to { stroke-dashoffset: -24; } }
+      @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+      @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes blink { to { opacity: 0; } }
+      @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
       @media (prefers-reduced-motion: reduce) {
-        .pulse, .moving-line, .spark, .fade-in {
-          animation: none;
-        }
+        .twinkle, .pulse, .flow, .float, .rise, .blink, .fill-grow { animation: none; }
+        .twinkle { opacity: .5; }
       }
     </style>
   </defs>
 
   <!-- Background -->
-  <rect width="1000" height="360" rx="20" fill="url(#bg)"/>
-  <rect x="1" y="1" width="998" height="358" rx="19" fill="none" stroke="#263449"/>
+  <rect width="1000" height="430" rx="22" fill="url(#bg)"/>
+  <circle cx="150" cy="260" r="170" fill="url(#orbA)"/>
+  <circle cx="850" cy="190" r="190" fill="url(#orbB)"/>
+  <rect x="1" y="1" width="998" height="428" rx="21" fill="none" stroke="#263449"/>
 
-  <!-- Decorative grid -->
-  <g opacity=".18" stroke="#334155" stroke-width="1">
-    <path d="M40 0V360 M100 0V360 M160 0V360 M220 0V360 M280 0V360 M340 0V360 M400 0V360 M460 0V360 M520 0V360 M580 0V360 M640 0V360 M700 0V360 M760 0V360 M820 0V360 M880 0V360 M940 0V360"/>
-    <path d="M0 60H1000 M0 120H1000 M0 180H1000 M0 240H1000 M0 300H1000"/>
+  <!-- Subtle grid -->
+  <g opacity=".12" stroke="#475569" stroke-width="1">
+    <path d="M0 100H1000 M0 160H1000 M0 220H1000 M0 280H1000 M0 340H1000"/>
+    <path d="M100 0V430 M200 0V430 M300 0V430 M400 0V430 M500 0V430 M600 0V430 M700 0V430 M800 0V430 M900 0V430"/>
+  </g>
+
+  <!-- Stars -->
+  <g>
+    <circle class="twinkle" cx="62" cy="120" r="1.2" style="animation-delay:.2s"/>
+    <circle class="twinkle" cx="214" cy="72" r="1" style="animation-delay:1.1s"/>
+    <circle class="twinkle" cx="330" cy="40" r="1.4" style="animation-delay:2s"/>
+    <circle class="twinkle" cx="468" cy="98" r="1" style="animation-delay:.7s"/>
+    <circle class="twinkle" cx="540" cy="52" r="1.3" style="animation-delay:1.6s"/>
+    <circle class="twinkle" cx="692" cy="86" r="1" style="animation-delay:.4s"/>
+    <circle class="twinkle" cx="760" cy="44" r="1.5" style="animation-delay:2.4s"/>
+    <circle class="twinkle" cx="905" cy="104" r="1.1" style="animation-delay:1.3s"/>
+    <circle class="twinkle" cx="960" cy="150" r="1" style="animation-delay:.9s"/>
+    <circle class="twinkle" cx="38" cy="330" r="1.2" style="animation-delay:1.8s"/>
+    <circle class="twinkle" cx="262" cy="362" r="1" style="animation-delay:.5s"/>
+    <circle class="twinkle" cx="470" cy="318" r="1.3" style="animation-delay:2.2s"/>
+    <circle class="twinkle" cx="574" cy="372" r="1" style="animation-delay:1s"/>
+    <circle class="twinkle" cx="742" cy="340" r="1.2" style="animation-delay:.1s"/>
+    <circle class="twinkle" cx="936" cy="300" r="1.3" style="animation-delay:1.5s"/>
   </g>
 
   <!-- Header -->
-  <g class="mono fade-in">
-    <text x="44" y="42" fill="#38bdf8" font-size="11">~/open-source/journey</text>
-    <circle cx="930" cy="37" r="4" fill="#22c55e">
-      <animate attributeName="opacity" values="1;.35;1" dur="2s" repeatCount="indefinite"/>
+  <g class="mono rise">
+    <text x="44" y="36" class="prompt">~/open-source/journey<tspan class="blink" fill="#38bdf8"> ▍</tspan></text>
+    <circle cx="866" cy="32" r="4" fill="#22c55e">
+      <animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/>
     </circle>
-    <text x="945" y="41" fill="#64748b" font-size="10" text-anchor="end">TRACKING</text>
-
-    <text x="44" y="82" class="title">Open Source Journey</text>
-    <text x="44" y="106" class="subtitle">Learning in public. Building together. Contributing to open source.</text>
+    <text x="956" y="36" fill="#64748b" font-size="10" letter-spacing="1.5" text-anchor="end">TRACKING LIVE</text>
+    <text x="44" y="70" class="title">Open Source Journey</text>
+    <text x="44" y="92" class="sub">Learning in public. Building together. Contributing to open source.</text>
   </g>
 
-  <!-- Timeline track -->
-  <g>
-    <line x1="120" y1="176" x2="880" y2="176" class="track"/>
-    <line x1="120" y1="176" x2="880" y2="176" class="moving-line"/>
-    <circle cx="500" cy="176" r="3" class="spark"/>
+  <!-- ROUTE: upcoming (dashed, marching) -->
+  <path d="M380 190 C490 190 510 260 620 260 C730 260 740 190 850 190 C900 190 920 190 950 190"
+        fill="none" stroke="#6366f1" stroke-width="3" stroke-linecap="round"
+        stroke-dasharray="4 8" opacity=".75" class="flow"/>
+
+  <!-- ROUTE: active (solid, glowing) -->
+  <path d="M60 260 C100 260 110 260 150 260 C260 260 270 190 380 190"
+        fill="none" stroke="url(#activePath)" stroke-width="8" stroke-linecap="round" opacity=".35" filter="url(#softglow)"/>
+  <path d="M60 260 C100 260 110 260 150 260 C260 260 270 190 380 190"
+        fill="none" stroke="url(#activePath)" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Comet traveling the active route -->
+  <g filter="url(#glow)">
+    <circle r="2.2" fill="#67e8f9" opacity=".35">
+      <animateMotion dur="3.6s" begin="-0.36s" repeatCount="indefinite"><mpath xlink:href="#activeRoute" href="#activeRoute"/></animateMotion>
+    </circle>
+    <circle r="3" fill="#67e8f9" opacity=".55">
+      <animateMotion dur="3.6s" begin="-0.22s" repeatCount="indefinite"><mpath xlink:href="#activeRoute" href="#activeRoute"/></animateMotion>
+    </circle>
+    <circle r="4" fill="#a5f3fc" opacity=".8">
+      <animateMotion dur="3.6s" begin="-0.1s" repeatCount="indefinite"><mpath xlink:href="#activeRoute" href="#activeRoute"/></animateMotion>
+    </circle>
+    <circle r="5.5" fill="#ffffff">
+      <animateMotion dur="3.6s" repeatCount="indefinite"><mpath xlink:href="#activeRoute" href="#activeRoute"/></animateMotion>
+    </circle>
   </g>
 
-  <!-- WOCS -->
-  <g class="mono fade-in d1">
-    <circle cx="190" cy="176" r="13" class="pulse"/>
-    <circle cx="190" cy="176" r="8" class="node" filter="url(#glow)"/>
-    <circle cx="190" cy="176" r="3" fill="#67e8f9"/>
-
-    <text x="190" y="142" text-anchor="middle" class="status current">● CONTRIBUTING</text>
-    <text x="190" y="218" text-anchor="middle" class="name">WOCS</text>
-    <text x="190" y="238" text-anchor="middle" class="detail">Winter of Code Social</text>
-    <text x="190" y="256" text-anchor="middle" class="detail">Learning through PRs</text>
+  <!-- Start marker -->
+  <g class="mono">
+    <circle cx="60" cy="260" r="5" fill="#0b1220" stroke="#22d3ee" stroke-width="2"/>
   </g>
 
-  <!-- SWoC -->
-  <g class="mono fade-in d2">
-    <circle cx="395" cy="176" r="13" class="pulse delay"/>
-    <circle cx="395" cy="176" r="8" class="node" filter="url(#glow)"/>
-    <circle cx="395" cy="176" r="3" fill="#67e8f9"/>
+  <!-- Destination arrow -->
+  <path d="M944 183 L956 190 L944 197" fill="none" stroke="#818cf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
 
-    <text x="395" y="142" text-anchor="middle" class="status current">● CONTRIBUTING</text>
-    <text x="395" y="218" text-anchor="middle" class="name">SWoC</text>
-    <text x="395" y="238" text-anchor="middle" class="detail">Social Winter of Code</text>
-    <text x="395" y="256" text-anchor="middle" class="detail">Open source contributions</text>
+  <!-- ===== MILESTONE 1: WOCS (active, low) ===== -->
+  <g class="mono rise r1">
+    <line x1="150" y1="278" x2="150" y2="292" stroke="#1f5a7d" stroke-width="1.5"/>
+    <rect x="60" y="292" width="180" height="64" rx="12" class="card-on"/>
+    <text x="150" y="311" text-anchor="middle" class="chip-on">● CONTRIBUTING</text>
+    <text x="150" y="333" text-anchor="middle" class="name">WOCS</text>
+    <text x="150" y="348" text-anchor="middle" class="detail">Winter of Code Social</text>
+
+    <circle cx="150" cy="260" r="12" class="pulse"/>
+    <circle cx="150" cy="260" r="18" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3 5" opacity=".7">
+      <animateTransform attributeName="transform" type="rotate" from="0 150 260" to="360 150 260" dur="10s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="150" cy="260" r="9" fill="#0b1220" stroke="#22d3ee" stroke-width="2.5" filter="url(#glow)"/>
+    <circle cx="150" cy="260" r="3.5" fill="#67e8f9"/>
   </g>
 
-  <!-- GSSoC -->
-  <g class="mono fade-in d3">
-    <circle cx="605" cy="176" r="8" fill="#0b1220" stroke="#818cf8" stroke-width="2" stroke-dasharray="3 2"/>
-    <circle cx="605" cy="176" r="3" fill="#a5b4fc"/>
+  <!-- ===== MILESTONE 2: SWoC (active, high) ===== -->
+  <g class="mono rise r2">
+    <line x1="380" y1="168" x2="380" y2="172" stroke="#1f5a7d" stroke-width="1.5"/>
+    <rect x="290" y="104" width="180" height="64" rx="12" class="card-on"/>
+    <text x="380" y="123" text-anchor="middle" class="chip-on">● CONTRIBUTING</text>
+    <text x="380" y="145" text-anchor="middle" class="name">SWoC</text>
+    <text x="380" y="160" text-anchor="middle" class="detail">Social Winter of Code</text>
 
-    <text x="605" y="142" text-anchor="middle" class="status upcoming">○ UPCOMING</text>
-    <text x="605" y="218" text-anchor="middle" class="name">GSSoC</text>
-    <text x="605" y="238" text-anchor="middle" class="detail">GirlScript Summer of Code</text>
-    <text x="605" y="256" text-anchor="middle" class="detail">Next contribution chapter</text>
+    <circle cx="380" cy="190" r="12" class="pulse" style="animation-delay:1.3s"/>
+    <circle cx="380" cy="190" r="18" fill="none" stroke="#818cf8" stroke-width="1.2" stroke-dasharray="3 5" opacity=".7">
+      <animateTransform attributeName="transform" type="rotate" from="360 380 190" to="0 380 190" dur="12s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="380" cy="190" r="9" fill="#0b1220" stroke="#22d3ee" stroke-width="2.5" filter="url(#glow)"/>
+    <circle cx="380" cy="190" r="3.5" fill="#67e8f9"/>
   </g>
 
-  <!-- Hacktoberfest -->
-  <g class="mono fade-in d4">
-    <circle cx="810" cy="176" r="8" fill="#0b1220" stroke="#818cf8" stroke-width="2" stroke-dasharray="3 2"/>
-    <circle cx="810" cy="176" r="3" fill="#a5b4fc"/>
+  <!-- ===== MILESTONE 3: GSSoC (upcoming, low) ===== -->
+  <g class="mono rise r3">
+    <line x1="620" y1="276" x2="620" y2="292" stroke="#3d3f86" stroke-width="1.5" stroke-dasharray="2 3"/>
+    <rect x="530" y="292" width="180" height="64" rx="12" class="card-up"/>
+    <text x="620" y="311" text-anchor="middle" class="chip-up">○ UPCOMING</text>
+    <text x="620" y="333" text-anchor="middle" class="name">GSSoC</text>
+    <text x="620" y="348" text-anchor="middle" class="detail">GirlScript Summer of Code</text>
 
-    <text x="810" y="142" text-anchor="middle" class="status upcoming">○ UPCOMING</text>
-    <text x="810" y="218" text-anchor="middle" class="name">Hacktoberfest</text>
-    <text x="810" y="238" text-anchor="middle" class="detail">Community-driven OSS</text>
-    <text x="810" y="256" text-anchor="middle" class="detail">More PRs. More learning.</text>
+    <g class="float">
+      <circle cx="620" cy="260" r="10" fill="#0b1220" stroke="#818cf8" stroke-width="2" stroke-dasharray="3 3"/>
+      <circle cx="620" cy="260" r="3" fill="#a5b4fc" opacity=".8"/>
+    </g>
+  </g>
+
+  <!-- ===== MILESTONE 4: Hacktoberfest (upcoming, high) ===== -->
+  <g class="mono rise r4">
+    <line x1="850" y1="168" x2="850" y2="174" stroke="#3d3f86" stroke-width="1.5" stroke-dasharray="2 3"/>
+    <rect x="760" y="104" width="180" height="64" rx="12" class="card-up"/>
+    <text x="850" y="123" text-anchor="middle" class="chip-up">○ UPCOMING</text>
+    <text x="850" y="145" text-anchor="middle" class="name">Hacktoberfest</text>
+    <text x="850" y="160" text-anchor="middle" class="detail">Community-driven OSS</text>
+
+    <g class="float" style="animation-delay:.8s">
+      <circle cx="850" cy="190" r="10" fill="#0b1220" stroke="#818cf8" stroke-width="2" stroke-dasharray="3 3"/>
+      <circle cx="850" cy="190" r="3" fill="#a5b4fc" opacity=".8"/>
+    </g>
   </g>
 
   <!-- Footer -->
   <g class="mono">
-    <line x1="44" y1="292" x2="956" y2="292" stroke="#263449"/>
-    <text x="44" y="320" fill="#64748b" font-size="11">STATUS</text>
-    <text x="104" y="320" fill="#67e8f9" font-size="11">2 ACTIVE PROGRAMS</text>
-    <text x="300" y="320" fill="#a5b4fc" font-size="11">2 UPCOMING</text>
-    <text x="956" y="320" fill="#64748b" font-size="11" text-anchor="end">suprio-dev</text>
-    <text x="44" y="342" fill="#475569" font-size="10">Keep showing up. Keep contributing.</text>
+    <line x1="44" y1="384" x2="956" y2="384" stroke="#263449"/>
+
+    <text x="44" y="410" fill="#64748b" font-size="10.5" letter-spacing="1">PROGRESS</text>
+    <rect x="124" y="402" width="300" height="8" rx="4" fill="#1e293b"/>
+    <rect x="124" y="402" width="150" height="8" rx="4" fill="url(#accent)" class="fill-grow"/>
+    <circle cx="274" cy="406" r="4" fill="#fff" filter="url(#glow)">
+      <animate attributeName="opacity" values="1;.35;1" dur="1.6s" repeatCount="indefinite"/>
+    </circle>
+    <text x="440" y="410" fill="#67e8f9" font-size="10.5">2 ACTIVE</text>
+    <text x="512" y="410" fill="#475569" font-size="10.5">·</text>
+    <text x="528" y="410" fill="#a5b4fc" font-size="10.5">2 UPCOMING</text>
+
+    <text x="956" y="410" fill="#64748b" font-size="10.5" text-anchor="end">suprio-dev · keep showing up</text>
   </g>
-</svg>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTowNDU2ZmMxYi00OTZkLTRiMTItOWU4YS01YmRlYzU1MTdlOGMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaIlRBp0vWoHlAtz4XKAvWMYAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoxNDQ1OWMwYi0xYWFiLTQ2NjAtOWUxNC0wYTRjYTIzZjdjM2FscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNohHQF4sQKhoRg7d0ZS3BS0QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggZD4mEVERvKal670sDxJa1wTV46gTotvmlWhELS1A2EikZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaEh2AZZkeFHRntycaNGU5KQAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIEZha/c5I5mGcT5SDmSQrpzgX4l9jQuwCYKP7Yhk6Q+rZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTMVZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjA0NTZmYzFiLTQ5NmQtNGIxMi05ZThhLTViZGVjNTUxN2U4Yy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmQzZjdkNTQxLTUwNmYtNDU3Zi1hYWU1LTFlOWNkZjNlNTI0OHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBkPiYRURG8pqXrvSwPElrXBNXjqBOi2+aVaEQtLUDYSKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggLQ9GFq9Su2yucq5xVCEXYGfDR4K3laK8Uc/iNK5KYg+iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg8tA9oSYo8g1gGm8xjZ5S95EmET2MnCheJIaXFK1FSod0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQCWP/bxMWBwqGoaDfED1M2GaoQcurBvGavKghLTNahdUaf/yANmPCPhlJsK6aTm0b+g/Po8TQRF591D5+/xt000=</c2pa:manifest></metadata></svg>
