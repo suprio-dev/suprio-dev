@@ -20,7 +20,7 @@
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/assets/stack.svg" width="80%" alt="Tech stack: HTML, CSS, JavaScript, Tailwind, React, Node.js, Express, MongoDB, Java, C, Git, GitHub, Vite, npm, Axios, Bash, VS Code and GitHub Actions; AI tools: ChatGPT, Claude, DeepSeek and GitHub Copilot; deployment: GitHub Pages, Vercel and Netlify">
+<img src="https://raw.githubusercontent.com/suprio-dev/suprio-dev/main/assets/stack.svg" width="80%" alt="Tech stack: Frontend: HTML, CSS, JavaScript, React and Tailwind CSS; Libraries: React Router and Axios; Backend and databases: Node.js, Express.js and MongoDB; Programming languages: C and Java; Tools and workflow: Git, GitHub, Vite, npm, Bash, VS Code and GitHub Actions; Deployment and hosting: GitHub Pages, Vercel and Netlify">
 
 </div>
 
