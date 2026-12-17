@@ -143,44 +143,34 @@
       ]
     ]
   ],
-  "projects": [
-    {
-      "repo": "Veyro",
-      "title": "Veyro",
-      "description": "Modern Rock Paper Scissors game with smooth animations, score tracking and best-of-5 play.",
-      "tags": [
-        "HTML",
-        "game"
-      ]
-    },
-    {
-      "repo": "Pop-the-Beast-",
-      "title": "Pop the Beast",
-      "description": "Fast-paced arcade game: whack the popping creatures, score points and beat the timer.",
-      "tags": [
-        "Tailwind",
-        "game"
-      ]
-    },
-    {
-      "repo": "Zippy-Store",
-      "title": "Zippy Store",
-      "description": "Responsive e-commerce store with search, category filters, wishlist and cart.",
-      "tags": [
-        "JavaScript",
-        "shop"
-      ]
-    },
-    {
-      "repo": "nextup.dev",
-      "title": "nextup.dev",
-      "description": "Minimal React + Vite todo app with edit, progress tracking and localStorage.",
-      "tags": [
-        "React",
-        "Vite"
-      ]
-    }
-  ],
+  
+"projects": [
+  {
+    "repo": "Veyro",
+    "title": "Veyro",
+    "description": "A modern Rock Paper Scissors game featuring smooth animations, score tracking and best-of-5 gameplay.",
+    "tags": ["HTML", "Tailwind", "JavaScript", "Game"]
+  },
+  {
+    "repo": "Pop-the-Beast-",
+    "title": "Pop the Beast",
+    "description": "A fast-paced arcade game where players pop appearing creatures, earn points and beat the countdown timer.",
+    "tags": ["HTML", "Tailwind", "JavaScript", "Game"]
+  },
+  {
+    "repo": "Zippy-Store",
+    "title": "Zippy Store",
+    "description": "A responsive e-commerce web app with product search, category filtering, wishlist and cart functionality.",
+    "tags": ["HTML", "Tailwind", "JavaScript", "E-commerce"]
+  },
+  {
+    "repo": "nextup.dev",
+    "title": "nextup.dev",
+    "description": "A minimal React + Vite task management app with todo editing, progress tracking and localStorage persistence.",
+    "tags": ["React", "Vite", "CSS"]
+  }
+]
+,
   "links": [
     [
       "Instagram",
