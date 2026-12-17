@@ -74,13 +74,14 @@ async function card(name, mode, w, h, draw) {
 <style>@font-face{font-family:M;src:url(data:font/woff2;base64,${font}) format('woff2')}text{font-family:M,monospace}
 ${[...anims.values()].join('\n')}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="24" fill="${t.card}" stroke="${t.border}" stroke-width="2"/>
 ${body}</svg>`;
   await fs.writeFile(new URL(`cards/${name}-${mode}.svg`, dir), svg);
 }
 const title = (cmd, w = 1280) => {
-  const start = 24 + [...cmd].length * 14.5 + 20;
-  let out = text(8, 40, cmd, 24, t.sub);
-  for (let x = start, i = 0; x < w - (sample ? 170 : 12); x += 18, i++) out += rect(x, 31, 6, t.sq[Math.max(0, 3 - Math.floor(i / 5))]);
+  const start = 44 + [...cmd].length * 14.5 + 20;
+  let out = text(28, 40, cmd, 24, t.sub);
+  for (let x = start, i = 0; x < w - (sample ? 170 : 28); x += 18, i++) out += rect(x, 31, 6, t.sq[Math.max(0, 3 - Math.floor(i / 5))]);
   return out;
 };
 const badge = (w, y = 34) => sample ? text(w - 24, y, 'Sample data', 18, t.sub, 'text-anchor="end"') : '';
@@ -197,12 +198,12 @@ function project(p) {
   const lines = [''];
   for (const w of p.description.split(' ')) { if ((lines.at(-1) + ' ' + w).trim().length > 62) lines.push(w); else lines[lines.length - 1] = (lines.at(-1) + ' ' + w).trim(); }
   let out = '';
-  for (let i = 0; i < 9; i++) out += rect(10 + (i % 3) * 17, 24 + Math.floor(i / 3) * 17, 13, t.sq[1 + (i * 3 + p.title.length) % 4], `class="${anim(.3 + i * .12)}"`);
-  out += `<g class="${anim(.4, 'fade')}">` + text(88, 46, p.title, 30);
-  lines.slice(0, 2).forEach((l, i) => out += text(88, 80 + i * 28, i === 1 && lines.length > 2 ? l + '…' : l, 21, t.sub));
-  if (p.language) out += rect(1256, 30, 14, p.language.color ?? t.sq[3]) + text(1244, 43, p.language.name, 20, t.text, 'text-anchor="end"');
-  out += text(1270, 80, cut(p.tags.slice(0, 3).join('  '), 30), 18, t.sq[3], 'text-anchor="end"') + '</g>';
-  for (let x = 88; x < 1270; x += 14) out += rect(x, 124, 4, t.border);
+  for (let i = 0; i < 9; i++) out += rect(30 + (i % 3) * 17, 24 + Math.floor(i / 3) * 17, 13, t.sq[1 + (i * 3 + p.title.length) % 4], `class="${anim(.3 + i * .12)}"`);
+  out += `<g class="${anim(.4, 'fade')}">` + text(108, 46, p.title, 30);
+  lines.slice(0, 2).forEach((l, i) => out += text(108, 80 + i * 28, i === 1 && lines.length > 2 ? l + '…' : l, 21, t.sub));
+  if (p.language) out += rect(1236, 30, 14, p.language.color ?? t.sq[3]) + text(1224, 43, p.language.name, 20, t.text, 'text-anchor="end"');
+  out += text(1250, 80, cut(p.tags.slice(0, 3).join('  '), 30), 18, t.sq[3], 'text-anchor="end"') + '</g>';
+  for (let x = 108; x < 1250; x += 14) out += rect(x, 124, 4, t.border);
   return out;
 }
 
@@ -216,28 +217,33 @@ function footer() {
 
 await fs.rm(new URL('cards/', dir), { recursive: true, force: true });
 await fs.mkdir(new URL('cards/', dir), { recursive: true });
-const all = [['header', 1280, 420, header], ['about', 1280, 90 + cfg.about.length * 56, about],
-  ['stack', 1280, 70 + cfg.stack.length * 108, stack], ['stats', 630, 400, stats],
-  ['languages', 630, 400, languages], ['streak', 1280, 260, streak], ['projects', 1280, 64, heading],
-  ...projects.map((p, i) => [`project${i}`, 1280, 136, () => project(p)]),
-  ...cfg.links.map((l, i) => [`link${i}`, 300, 124, () => link(l)]), ['footer', 1280, 160, footer]];
-for (const [name, w, h, draw] of all) for (const mode of ['light', 'dark']) await card(name, mode, w, h, draw);
 
-const pic = (name, alt, width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg"><img src="profile/cards/${name}-light.svg" width="${width}" alt="${esc(alt)}"></picture>`;
-const p = i => `<a href="${esc(projects[i].url)}">${pic('project' + i, projects[i].title, '100%')}</a>`;
+const sections = [
+  [420, [header]], [96 + cfg.about.length * 56, [about]], [80 + cfg.stack.length * 108, [stack]],
+  [410, [stats, languages]], [270, [streak]], [70, [heading]],
+  ...projects.map(p => [140, [() => project(p)]]),
+  [120, cfg.links.map(l => () => link(l))], [160, [footer]]
+];
+const height = sections.reduce((a, [h]) => a + h, 40);
+async function everything(mode) {
+  let y = 16, out = '';
+  for (const [h, parts] of sections) {
+    for (let i = 0; i < parts.length; i++) out += `<g transform="translate(${i * (1280 / parts.length)} ${y})">${await parts[i](mode)}</g>`;
+    y += h;
+  }
+  return out;
+}
+for (const mode of ['light', 'dark']) await card('profile', mode, 1280, height, everything);
+
+// links inside an image cannot be clicked, so a plain text line sits under the card
 const readme = `<p align="center">
-${pic('header', `${cfg.name}, ${cfg.role}, ${cfg.location}`, '100%')}
-${pic('about', 'About: ' + cfg.about.map(a => a[0]).join(', '), '100%')}
-${pic('stack', 'Stack: ' + cfg.stack.flatMap(g => g[1].map(s => s[0])).join(', '), '100%')}
-${pic('stats', 'GitHub stats', '49%')} ${pic('languages', 'Most used languages', '49%')}
-${pic('streak', 'Contribution streak', '100%')}
-${pic('projects', 'Projects', '100%')}
-${projects.map((_, i) => p(i)).join('\n')}
-${cfg.links.map((l, i) => `<a href="${esc(l[2])}">${pic('link' + i, l[0], '23%')}</a>`).join(' ')}
-${pic('footer', 'git push origin main: everything up to date', '100%')}
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/profile-dark.svg"><img src="profile/cards/profile-light.svg" width="100%" alt="${esc(`${cfg.name}, ${cfg.role}, ${cfg.location}`)}"></picture>
+</p>
+<p align="center">
+${[...cfg.links.map(l => [l[0], l[2]]), ...projects.map(p => [p.title, p.url])].map(([n, u]) => `<a href="${esc(u)}">${esc(n)}</a>`).join(' · ')}
 </p>
 `;
 await fs.writeFile(new URL('README.md', root), readme);
 const page = (mode, bg) => `<div style="background:${bg};padding:24px"><div style="max-width:846px;margin:auto">${readme.replace(/<source[^>]*>/g, '').replace(/-light\.svg/g, `-${mode}.svg`)}</div></div>`;
 await fs.writeFile(new URL('preview.html', dir), `<!doctype html><meta charset="utf-8"><body style="margin:0">${page('dark', '#0d1117')}${page('light', '#ffffff')}`.replace(/(src=")profile\//g, '$1'));
-console.log(`Rendered ${all.length} cards${sample ? ' (sample data)' : ''}. Open profile/preview.html`);
+console.log(`Rendered the profile card${sample ? ' (sample data)' : ''}. Open profile/preview.html`);
