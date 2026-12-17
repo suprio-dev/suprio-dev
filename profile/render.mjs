@@ -152,8 +152,10 @@ function languages() {
   const parts = top.map(l => ({ ...l, n: Math.floor(l.size / sum * 100), r: (l.size / sum * 100) % 1 }));
   let left = sum ? 100 - parts.reduce((a, p) => a + p.n, 0) : 0;
   [...parts].sort((a, b) => b.r - a.r).forEach(p => { if (left > 0) { p.n++; left--; } });
-  const cells = parts.flatMap(p => Array(p.n).fill(p.color ?? '#888888'));
-  let out = title('$ cloc .', 630) + badge(630);
+  const tones = [t.sq[3], t.sq[4], t.sq[2], t.sub, t.text, t.sq[1]];
+  parts.forEach((p, i) => p.color = tones[i]);
+  const cells = parts.flatMap(p => Array(p.n).fill(p.color));
+  let out = title('$ languages', 630) + badge(630);
   for (let i = 0; i < 100; i++) out += rect(28 + (i % 10) * 31, 68 + Math.floor(i / 10) * 31, 26, cells[i] ?? t.sq[0], `class="${anim(.2 + i * .04)}"`);
   parts.forEach((p, i) => out += rect(372, 100 + i * 44, 18, p.color ?? '#888888') +
     text(400, 116 + i * 44, `${cut(p.name, 11)} ${p.n}%`, 18));
@@ -196,14 +198,13 @@ const projects = cfg.projects.map(p => {
 });
 function project(p) {
   const lines = [''];
-  for (const w of p.description.split(' ')) { if ((lines.at(-1) + ' ' + w).trim().length > 62) lines.push(w); else lines[lines.length - 1] = (lines.at(-1) + ' ' + w).trim(); }
-  let out = '';
-  for (let i = 0; i < 9; i++) out += rect(30 + (i % 3) * 17, 24 + Math.floor(i / 3) * 17, 13, t.sq[1 + (i * 3 + p.title.length) % 4], `class="${anim(.3 + i * .12)}"`);
-  out += `<g class="${anim(.4, 'fade')}">` + text(108, 46, p.title, 30);
-  lines.slice(0, 2).forEach((l, i) => out += text(108, 80 + i * 28, i === 1 && lines.length > 2 ? l + '…' : l, 21, t.sub));
-  if (p.language) out += rect(1236, 30, 14, p.language.color ?? t.sq[3]) + text(1224, 43, p.language.name, 20, t.text, 'text-anchor="end"');
-  out += text(1250, 80, cut(p.tags.slice(0, 3).join('  '), 30), 18, t.sq[3], 'text-anchor="end"') + '</g>';
-  for (let x = 108; x < 1250; x += 14) out += rect(x, 124, 4, t.border);
+  for (const w of p.description.split(' ')) { if ((lines.at(-1) + ' ' + w).trim().length > 44) lines.push(w); else lines[lines.length - 1] = (lines.at(-1) + ' ' + w).trim(); }
+  let out = `<rect x="28" y="8" width="592" height="200" rx="16" fill="${t.sq[0]}" stroke="${t.border}" stroke-width="2"/>`;
+  for (let i = 0; i < 6; i++) out += rect(496 + i * 17, 30, 13, t.sq[1 + i % 4], `class="${anim(.3 + i * .12)}"`);
+  out += `<g class="${anim(.4, 'fade')}">` + text(52, 50, p.title, 28);
+  lines.slice(0, 3).forEach((l, i) => out += text(52, 90 + i * 27, i === 2 && lines.length > 3 ? l + '…' : l, 20, t.sub));
+  if (p.language) out += rect(52, 172, 14, t.sq[3]) + text(76, 185, p.language.name, 18);
+  out += text(596, 185, cut(p.tags.slice(0, 3).join('  '), 30), 18, t.sq[4], 'text-anchor="end"') + '</g>';
   return out;
 }
 
@@ -221,7 +222,8 @@ await fs.mkdir(new URL('cards/', dir), { recursive: true });
 const sections = [
   [420, [header]], [96 + cfg.about.length * 56, [about]], [80 + cfg.stack.length * 108, [stack]],
   [410, [stats, languages]], [270, [streak]], [70, [heading]],
-  ...projects.map(p => [140, [() => project(p)]]),
+  [216, projects.slice(0, 2).map(p => () => project(p))],
+  [228, projects.slice(2, 4).map(p => () => project(p))],
   [120, cfg.links.map(l => () => link(l))], [160, [footer]]
 ];
 const height = sections.reduce((a, [h]) => a + h, 40);
@@ -235,12 +237,8 @@ async function everything(mode) {
 }
 for (const mode of ['light', 'dark']) await card('profile', mode, 1280, height, everything);
 
-// links inside an image cannot be clicked, so a plain text line sits under the card
 const readme = `<p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/profile-dark.svg"><img src="profile/cards/profile-light.svg" width="100%" alt="${esc(`${cfg.name}, ${cfg.role}, ${cfg.location}`)}"></picture>
-</p>
-<p align="center">
-${[...cfg.links.map(l => [l[0], l[2]]), ...projects.map(p => [p.title, p.url])].map(([n, u]) => `<a href="${esc(u)}">${esc(n)}</a>`).join(' · ')}
 </p>
 `;
 await fs.writeFile(new URL('README.md', root), readme);
