@@ -1,0 +1,206 @@
+
+{
+  "username": "suprio-dev",
+  "name": "SUPRIO",
+  "role": "Full Stack Developer | Backend Enthusiast",
+  "location": "Kolkata, West Bengal, India",
+  "accent": "red",
+  "about": [
+    [
+      "building full-stack applications",
+      "currently"
+    ],
+    [
+      "learning Node.js, Express.js and MongoDB",
+      "in progress"
+    ],
+    [
+      "contributing to open source",
+      "35+ merged PRs"
+    ],
+    [
+      "started my coding journey",
+      "2026"
+    ]
+  ],
+  "stack": [
+    [
+      "Frontend",
+      [
+        [
+          "HTML",
+          "html5"
+        ],
+        [
+          "CSS",
+          "css"
+        ],
+        [
+          "JavaScript",
+          "javascript"
+        ],
+        [
+          "React",
+          "react"
+        ],
+        [
+          "Tailwind",
+          "tailwindcss"
+        ]
+      ]
+    ],
+    [
+      "Libraries",
+      [
+        [
+          "React Router",
+          "reactrouter"
+        ],
+        [
+          "Axios",
+          "axios"
+        ]
+      ]
+    ],
+    [
+      "Backend + DB",
+      [
+        [
+          "Node.js",
+          "nodedotjs"
+        ],
+        [
+          "Express.js",
+          "express"
+        ],
+        [
+          "MongoDB",
+          "mongodb"
+        ]
+      ]
+    ],
+    [
+      "Languages",
+      [
+        [
+          "C",
+          "c"
+        ],
+        [
+          "Java",
+          "openjdk"
+        ]
+      ]
+    ],
+    [
+      "Tools",
+      [
+        [
+          "Git",
+          "git"
+        ],
+        [
+          "GitHub",
+          "github"
+        ],
+        [
+          "Vite",
+          "vite"
+        ],
+        [
+          "npm",
+          "npm"
+        ],
+        [
+          "Bash",
+          "gnubash"
+        ],
+        [
+          "VS Code",
+          "vscode"
+        ],
+        [
+          "GH Actions",
+          "githubactions"
+        ]
+      ]
+    ],
+    [
+      "Deployment",
+      [
+        [
+          "GitHub Pages",
+          "github"
+        ],
+        [
+          "Vercel",
+          "vercel"
+        ],
+        [
+          "Netlify",
+          "netlify"
+        ]
+      ]
+    ]
+  ],
+  "projects": [
+    {
+      "repo": "Veyro",
+      "title": "Veyro",
+      "description": "Modern Rock Paper Scissors game with smooth animations, score tracking and best-of-5 play.",
+      "tags": [
+        "HTML",
+        "game"
+      ]
+    },
+    {
+      "repo": "Pop-the-Beast-",
+      "title": "Pop the Beast",
+      "description": "Fast-paced arcade game: whack the popping creatures, score points and beat the timer.",
+      "tags": [
+        "Tailwind",
+        "game"
+      ]
+    },
+    {
+      "repo": "Zippy-Store",
+      "title": "Zippy Store",
+      "description": "Responsive e-commerce store with search, category filters, wishlist and cart.",
+      "tags": [
+        "JavaScript",
+        "shop"
+      ]
+    },
+    {
+      "repo": "nextup.dev",
+      "title": "nextup.dev",
+      "description": "Minimal React + Vite todo app with edit, progress tracking and localStorage.",
+      "tags": [
+        "React",
+        "Vite"
+      ]
+    }
+  ],
+  "links": [
+    [
+      "Instagram",
+      "instagram",
+      "https://www.instagram.com/suprioadhikary_07"
+    ],
+    [
+      "GitHub",
+      "github",
+      "https://github.com/suprio-dev"
+    ],
+    [
+      "LinkedIn",
+      "linkedin",
+      "https://www.linkedin.com/in/suprio-adhikary-7a0a263b0"
+    ],
+    [
+      "Email",
+      "email",
+      "mailto:suprioadhikary802@gmail.com"
+    ]
+  ]
+}
