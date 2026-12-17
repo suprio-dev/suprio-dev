@@ -74,10 +74,15 @@ async function card(name, mode, w, h, draw) {
 <style>@font-face{font-family:M;src:url(data:font/woff2;base64,${font}) format('woff2')}text{font-family:M,monospace}
 ${[...anims.values()].join('\n')}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
-<rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="18" fill="${t.card}" stroke="${t.border}" stroke-width="2"/>
 ${body}</svg>`;
   await fs.writeFile(new URL(`cards/${name}-${mode}.svg`, dir), svg);
 }
+const title = (cmd, w = 1280) => {
+  const start = 24 + [...cmd].length * 14.5 + 20;
+  let out = text(8, 40, cmd, 24, t.sub);
+  for (let x = start, i = 0; x < w - (sample ? 170 : 12); x += 18, i++) out += rect(x, 31, 6, t.sq[Math.max(0, 3 - Math.floor(i / 5))]);
+  return out;
+};
 const badge = (w, y = 34) => sample ? text(w - 24, y, 'Sample data', 18, t.sub, 'text-anchor="end"') : '';
 
 const FONT = { A:'01110 10001 10001 11111 10001 10001 10001', B:'11110 10001 10001 11110 10001 10001 11110', C:'01111 10000 10000 10000 10000 10000 01111', D:'11110 10001 10001 10001 10001 10001 11110', E:'11111 10000 10000 11110 10000 10000 11111', F:'11111 10000 10000 11110 10000 10000 10000', G:'01111 10000 10000 10111 10001 10001 01111', H:'10001 10001 10001 11111 10001 10001 10001', I:'11111 00100 00100 00100 00100 00100 11111', J:'00111 00010 00010 00010 00010 10010 01100', K:'10001 10010 10100 11000 10100 10010 10001', L:'10000 10000 10000 10000 10000 10000 11111', M:'10001 11011 10101 10101 10001 10001 10001', N:'10001 11001 10101 10011 10001 10001 10001', O:'01110 10001 10001 10001 10001 10001 01110', P:'11110 10001 10001 11110 10000 10000 10000', Q:'01110 10001 10001 10001 10101 10010 01101', R:'11110 10001 10001 11110 10100 10010 10001', S:'01111 10000 10000 01110 00001 00001 11110', T:'11111 00100 00100 00100 00100 00100 00100', U:'10001 10001 10001 10001 10001 10001 01110', V:'10001 10001 10001 10001 10001 01010 00100', W:'10001 10001 10001 10101 10101 11011 10001', X:'10001 10001 01010 00100 01010 10001 10001', Y:'10001 10001 01010 00100 00100 00100 00100', Z:'11111 00001 00010 00100 01000 10000 11111' };
@@ -101,7 +106,7 @@ function header() {
 }
 
 function about() {
-  let out = text(32, 46, '$ git log --graph', 22, t.sub);
+  let out = title('$ git log --graph');
   const n = cfg.about.length;
   out += `<rect class="${anim(.3, 'draw')}" x="45" y="88" width="4" height="${(n - 1) * 56}" fill="${t.sq[2]}"/>`;
   cfg.about.forEach(([msg, when], i) => {
@@ -117,18 +122,17 @@ function about() {
 
 function stack() {
   let n = 0;
-  return cfg.stack.map(([group, items], r) => {
-    const y = 20 + r * 118;
+  return title('$ cat stack.json') + cfg.stack.map(([group, items], r) => {
+    const y = 70 + r * 108;
     return text(30, y + 60, group, 22, t.sub) + items.map(([label, slug], i) => {
       const x = 220 + i * 148;
-      return `<g class="${anim(.2 + n++ * .15, 'flip')}">` + `<rect x="${x}" y="${y}" width="136" height="106" rx="14" fill="${t.sq[0]}"/>` +
-        logo(slug, label, x + 47, y + 18, 42) + text(x + 68, y + 88, label, 16, t.text, 'text-anchor="middle"') + '</g>';
+      return `<g class="${anim(.2 + n++ * .15, 'flip')}">` + logo(slug, label, x + 47, y + 18, 42) + text(x + 68, y + 88, label, 16, t.text, 'text-anchor="middle"') + '</g>';
     }).join('');
   }).join('');
 }
 
 function stats() {
-  let out = text(24, 40, 'Stats', 24) + badge(630);
+  let out = title('$ gh stats', 630) + badge(630);
   [['Commits / yr', data.commits], ['PRs', data.prs], ['Issues', data.issues], ['Stars', data.stars], ['Repos', data.repos]].forEach(([label, v], i) => {
     const blocks = v ? Math.min(10, Math.max(1, Math.round(Math.log2(v + 1)))) : 0;
     const x = 52 + i * 118;
@@ -148,7 +152,7 @@ function languages() {
   let left = sum ? 100 - parts.reduce((a, p) => a + p.n, 0) : 0;
   [...parts].sort((a, b) => b.r - a.r).forEach(p => { if (left > 0) { p.n++; left--; } });
   const cells = parts.flatMap(p => Array(p.n).fill(p.color ?? '#888888'));
-  let out = text(24, 40, 'Languages', 24) + badge(630);
+  let out = title('$ cloc .', 630) + badge(630);
   for (let i = 0; i < 100; i++) out += rect(28 + (i % 10) * 31, 68 + Math.floor(i / 10) * 31, 26, cells[i] ?? t.sq[0], `class="${anim(.2 + i * .04)}"`);
   parts.forEach((p, i) => out += rect(372, 100 + i * 44, 18, p.color ?? '#888888') +
     text(400, 116 + i * 44, `${cut(p.name, 11)} ${p.n}%`, 18));
@@ -169,7 +173,7 @@ function streak() {
   const { best, cur, curRange } = streaks();
   const lit = new Map(best.map((d, i) => [d.date, i]));
   const level = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
-  let out = text(28, 42, 'A year of contributions', 24) + badge(1280);
+  let out = title('$ git log --since=1.year') + badge(1280);
   data.weeks.slice(-53).forEach((w, c) => w.forEach(d => {
     const x = 28 + c * 17, y = 72 + d.weekday * 17;
     out += rect(x, y, 13, t.sq[level[d.contributionLevel]]);
@@ -190,20 +194,22 @@ const projects = cfg.projects.map(p => {
     description: p.description || r?.description || '', language: r?.language, tags: p.tags.length ? p.tags : (r?.topics ?? []) };
 });
 function project(p) {
-  const words = p.description.split(' '), lines = [''];
-  for (const w of words) { if ((lines.at(-1) + ' ' + w).trim().length > 46) lines.push(w); else lines[lines.length - 1] = (lines.at(-1) + ' ' + w).trim(); }
-  let out = `<g class="${anim(.3, 'fade')}">` + text(28, 52, p.title, 30);
-  lines.slice(0, 3).forEach((l, i) => out += text(28, 92 + i * 28, i === 2 && lines.length > 3 ? l + '…' : l, 19, t.sub));
-  if (p.language) out += rect(28, 192, 16, p.language.color ?? t.sq[3]) + text(52, 207, p.language.name, 18);
-  out += text(602, 207, cut(p.tags.slice(0, 3).join('  '), 32), 16, t.sq[3], 'text-anchor="end"') + '</g>';
-  for (let i = 0; i < 8; i++) out += rect(470 + i * 17, 32, 13, t.sq[1 + i % 4], `class="${anim(.5 + i * .12)}"`);
+  const lines = [''];
+  for (const w of p.description.split(' ')) { if ((lines.at(-1) + ' ' + w).trim().length > 62) lines.push(w); else lines[lines.length - 1] = (lines.at(-1) + ' ' + w).trim(); }
+  let out = '';
+  for (let i = 0; i < 9; i++) out += rect(10 + (i % 3) * 17, 24 + Math.floor(i / 3) * 17, 13, t.sq[1 + (i * 3 + p.title.length) % 4], `class="${anim(.3 + i * .12)}"`);
+  out += `<g class="${anim(.4, 'fade')}">` + text(88, 46, p.title, 30);
+  lines.slice(0, 2).forEach((l, i) => out += text(88, 80 + i * 28, i === 1 && lines.length > 2 ? l + '…' : l, 21, t.sub));
+  if (p.language) out += rect(1256, 30, 14, p.language.color ?? t.sq[3]) + text(1244, 43, p.language.name, 20, t.text, 'text-anchor="end"');
+  out += text(1270, 80, cut(p.tags.slice(0, 3).join('  '), 30), 18, t.sq[3], 'text-anchor="end"') + '</g>';
+  for (let x = 88; x < 1270; x += 14) out += rect(x, 124, 4, t.border);
   return out;
 }
 
-const heading = () => text(32, 58, '$ ls ./projects', 28) + Array.from({ length: 12 }, (_, i) => rect(1040 + i * 18, 38, 14, t.sq[1 + i % 4], `class="${anim(.2 + i * .1)}"`)).join('');
+const heading = () => title('$ ls -l ./projects');
 const link = ([label, slug]) => `<g class="${anim(.3, 'fade')}">` + logo(slug, label, 66, 40, 44) + text(130, 71, label, 26) + '</g>';
 function footer() {
-  let out = text(32, 50, '$ git push origin main', 24);
+  let out = title('$ git push origin main');
   for (let i = 0; i < 60; i++) out += rect(32 + i * 20.3, 74, 16, t.sq[0]) + rect(32 + i * 20.3, 74, 16, t.sq[3], `class="${anim(.5 + i * .08)}"`);
   return out + `<g class="${anim(6, 'fade')}">` + text(32, 132, 'Everything up-to-date', 22, t.sub) + '</g>';
 }
@@ -211,14 +217,14 @@ function footer() {
 await fs.rm(new URL('cards/', dir), { recursive: true, force: true });
 await fs.mkdir(new URL('cards/', dir), { recursive: true });
 const all = [['header', 1280, 420, header], ['about', 1280, 90 + cfg.about.length * 56, about],
-  ['stack', 1280, 28 + cfg.stack.length * 118, stack], ['stats', 630, 400, stats],
-  ['languages', 630, 400, languages], ['streak', 1280, 260, streak], ['projects', 1280, 96, heading],
-  ...projects.map((p, i) => [`project${i}`, 630, 232, () => project(p)]),
+  ['stack', 1280, 70 + cfg.stack.length * 108, stack], ['stats', 630, 400, stats],
+  ['languages', 630, 400, languages], ['streak', 1280, 260, streak], ['projects', 1280, 64, heading],
+  ...projects.map((p, i) => [`project${i}`, 1280, 136, () => project(p)]),
   ...cfg.links.map((l, i) => [`link${i}`, 300, 124, () => link(l)]), ['footer', 1280, 160, footer]];
 for (const [name, w, h, draw] of all) for (const mode of ['light', 'dark']) await card(name, mode, w, h, draw);
 
 const pic = (name, alt, width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg"><img src="profile/cards/${name}-light.svg" width="${width}" alt="${esc(alt)}"></picture>`;
-const p = i => `<a href="${esc(projects[i].url)}">${pic('project' + i, projects[i].title, '49%')}</a>`;
+const p = i => `<a href="${esc(projects[i].url)}">${pic('project' + i, projects[i].title, '100%')}</a>`;
 const readme = `<p align="center">
 ${pic('header', `${cfg.name}, ${cfg.role}, ${cfg.location}`, '100%')}
 ${pic('about', 'About: ' + cfg.about.map(a => a[0]).join(', '), '100%')}
@@ -226,8 +232,7 @@ ${pic('stack', 'Stack: ' + cfg.stack.flatMap(g => g[1].map(s => s[0])).join(', '
 ${pic('stats', 'GitHub stats', '49%')} ${pic('languages', 'Most used languages', '49%')}
 ${pic('streak', 'Contribution streak', '100%')}
 ${pic('projects', 'Projects', '100%')}
-${p(0)} ${p(1)}
-${p(2)} ${p(3)}
+${projects.map((_, i) => p(i)).join('\n')}
 ${cfg.links.map((l, i) => `<a href="${esc(l[2])}">${pic('link' + i, l[0], '23%')}</a>`).join(' ')}
 ${pic('footer', 'git push origin main: everything up to date', '100%')}
 </p>
