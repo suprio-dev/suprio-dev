@@ -56,7 +56,14 @@ function anim(delay, kind = 'pop') {
 const rect = (x, y, s, fill, extra = '') => `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${Math.max(2, s * .2)}" fill="${fill}" ${extra}/>`;
 const text = (x, y, s, size = 24, fill = t.text, extra = '') => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${extra}>${esc(s)}</text>`;
 const icon = slug => icons['si' + slug[0].toUpperCase() + slug.slice(1)];
+const lineIcons = {
+  // coffee cup with steam
+  'Java': 'M5 11h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z M16 12h1.5a2.5 2.5 0 0 1 0 5H16 M8 8c-1.500-1.500 1.500-3 0-5 M12 8c-1.500-1.500 1.500-3 0-5 M4 23h13',
+  // web page with a globe
+  'GitHub Pages': 'M4 2h11l5 5v15H4z M15 2v5h5 M12 10.500a4.500 4.500 0 1 0 0 9a4.500 4.500 0 1 0 0-9 M7.500 15h9 M12 10.500c-2.500 2.500-2.500 6.500 0 9 M12 10.500c2.500 2.500 2.500 6.500 0 9'
+};
 function logo(slug, label, x, y, size) {
+  if (lineIcons[label]) return `<path transform="translate(${x} ${y}) scale(${size / 24})" d="${lineIcons[label]}" fill="none" stroke="${t.text}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
   const i = icon(slug);
   if (i) return `<path transform="translate(${x} ${y}) scale(${size / 24})" d="${i.path}" fill="${t.text}"/>`;
   const mark = { linkedin: 'in', email: '@', vscode: '</>' }[slug] ?? label[0];
@@ -208,8 +215,8 @@ function project(p) {
   return out;
 }
 
-const heading = () => title('$ ls -l ./projects');
-const link = ([label, slug]) => `<g class="${anim(.3, 'fade')}">` + logo(slug, label, 66, 40, 44) + text(130, 71, label, 26) + '</g>';
+const heading = () => title('$ ls -la ./projects');
+const link = ([label, slug]) => `<g class="${anim(.3, 'fade')}">` + logo(slug, label, 56, 28, 40) + text(116, 58, label, 26) + '</g>';
 function footer() {
   let out = title('$ git push origin main');
   for (let i = 0; i < 60; i++) out += rect(32 + i * 20.3, 74, 16, t.sq[0]) + rect(32 + i * 20.3, 74, 16, t.sq[3], `class="${anim(.5 + i * .08)}"`);
@@ -224,7 +231,7 @@ const sections = [
   [410, [stats, languages]], [270, [streak]], [70, [heading]],
   [216, projects.slice(0, 2).map(p => () => project(p))],
   [228, projects.slice(2, 4).map(p => () => project(p))],
-  [120, cfg.links.map(l => () => link(l))], [160, [footer]]
+  [160, [footer]]
 ];
 const height = sections.reduce((a, [h]) => a + h, 40);
 async function everything(mode) {
@@ -236,9 +243,14 @@ async function everything(mode) {
   return out;
 }
 for (const mode of ['light', 'dark']) await card('profile', mode, 1280, height, everything);
+// social buttons are separate small images, because only those can be clicked on GitHub
+for (const [i, l] of cfg.links.entries()) for (const mode of ['light', 'dark']) await card(`link${i}`, mode, 300, 88, () => link(l));
 
 const readme = `<p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/profile-dark.svg"><img src="profile/cards/profile-light.svg" width="100%" alt="${esc(`${cfg.name}, ${cfg.role}, ${cfg.location}`)}"></picture>
+</p>
+<p align="center">
+${cfg.links.map((l, i) => `<a href="${esc(l[2])}"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link${i}-dark.svg"><img src="profile/cards/link${i}-light.svg" width="23%" alt="${esc(l[0])}"></picture></a>`).join(' ')}
 </p>
 `;
 await fs.writeFile(new URL('README.md', root), readme);
