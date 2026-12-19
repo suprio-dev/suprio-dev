@@ -1,10 +1,3 @@
-<!--
-Copyright (c) 2026 Suprio Adhikary.
-All rights reserved.
-Unauthorized copying, reproduction, redistribution,
-or reuse without prior written permission is prohibited.
--->
-
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/profile-dark.svg"><img src="profile/cards/profile-light.svg" width="100%" alt="SUPRIO, Full Stack Developer | Backend Enthusiast, Kolkata, West Bengal, India"></picture>
 </p>
