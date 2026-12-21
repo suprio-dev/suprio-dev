@@ -145,23 +145,23 @@
   ],
   
 "projects": [
-  {
-    "repo": "Veyro",
-    "title": "Veyro",
-    "description": "A modern Rock Paper Scissors game featuring smooth animations, score tracking and best-of-5 gameplay.",
-    "tags": ["HTML", "Tailwind", "JavaScript", "Game"]
+      {
+    "repo": "RecipeFinder",
+    "title": "Recipe Finder",
+    "description": "A responsive recipe discovery app built with React, Vite, Tailwind CSS and Axios.",
+    "tags": ["React", "Vite", "Tailwind"]
   },
   {
     "repo": "Pop-the-Beast-",
     "title": "Pop the Beast",
     "description": "A fast-paced arcade game where players pop appearing creatures, earn points and beat the countdown timer.",
-    "tags": ["HTML", "Tailwind", "JavaScript", "Game"]
+    "tags": ["HTML", "Tailwind", "JavaScript"]
   },
   {
     "repo": "Zippy-Store",
     "title": "Zippy Store",
     "description": "A responsive e-commerce web app with product search, category filtering, wishlist and cart functionality.",
-    "tags": ["HTML", "Tailwind", "JavaScript", "E-commerce"]
+    "tags": ["HTML", "Tailwind", "JavaScript"]
   },
   {
     "repo": "nextup.dev",
