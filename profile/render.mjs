@@ -8,6 +8,7 @@ const require = createRequire(import.meta.url);
 const dir = new URL('./', import.meta.url);
 const root = new URL('../', dir);
 const cfg = JSON.parse(await fs.readFile(new URL('config.json', dir), 'utf8'));
+cfg.accent = 'blue'; // theme is fixed to blue here, so config.json can't switch it by accident
 const fontFile = await fs.readFile(require.resolve('@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2'));
 
 let data, sample = false;
