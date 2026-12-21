@@ -56,6 +56,13 @@ function anim(delay, kind = 'pop') {
 const rect = (x, y, s, fill, extra = '') => `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${Math.max(2, s * .2)}" fill="${fill}" ${extra}/>`;
 const text = (x, y, s, size = 24, fill = t.text, extra = '') => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${extra}>${esc(s)}</text>`;
 const icon = slug => icons['si' + slug[0].toUpperCase() + slug.slice(1)];
+// brand colour, but black or white brand colours would vanish on the card, so those use the text colour
+const brand = (hex) => {
+  const [r, g, b] = [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16));
+  const lum = (.299 * r + .587 * g + .114 * b) / 255;
+  return (t === palettes[cfg.accent].dark ? lum < .16 : lum > .8) ? t.text : '#' + hex;
+};
+const customColor = { Java: '#F89820', 'GitHub Pages': '#58A6FF', LinkedIn: '#0A66C2', Email: '#EA4335' };
 const lineIcons = {
   // coffee cup with steam
   'Java': 'M5 11h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z M16 12h1.5a2.5 2.5 0 0 1 0 5H16 M8 8c-1.500-1.500 1.500-3 0-5 M12 8c-1.500-1.500 1.500-3 0-5 M4 23h13',
@@ -63,12 +70,13 @@ const lineIcons = {
   'GitHub Pages': 'M4 2h11l5 5v15H4z M15 2v5h5 M12 10.500a4.500 4.500 0 1 0 0 9a4.500 4.500 0 1 0 0-9 M7.500 15h9 M12 10.500c-2.500 2.500-2.500 6.500 0 9 M12 10.500c2.500 2.500 2.500 6.500 0 9'
 };
 function logo(slug, label, x, y, size) {
-  if (lineIcons[label]) return `<path transform="translate(${x} ${y}) scale(${size / 24})" d="${lineIcons[label]}" fill="none" stroke="${t.text}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if (lineIcons[label]) return `<path transform="translate(${x} ${y}) scale(${size / 24})" d="${lineIcons[label]}" fill="none" stroke="${customColor[label] ?? t.text}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
   const i = icon(slug);
-  if (i) return `<path transform="translate(${x} ${y}) scale(${size / 24})" d="${i.path}" fill="${t.text}"/>`;
+  if (i) return `<path transform="translate(${x} ${y}) scale(${size / 24})" d="${i.path}" fill="${brand(i.hex)}"/>`;
   const mark = { linkedin: 'in', email: '@', vscode: '</>' }[slug] ?? label[0];
-  return `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="6" fill="none" stroke="${t.text}" stroke-width="2"/>` +
-    text(x + size / 2, y + size * .68, mark, size * (mark.length > 2 ? .34 : .5), t.text, 'text-anchor="middle"');
+  const c = customColor[label] ?? t.text;
+  return `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="6" fill="none" stroke="${c}" stroke-width="2"/>` +
+    text(x + size / 2, y + size * .68, mark, size * (mark.length > 2 ? .34 : .5), c, 'text-anchor="middle"');
 }
 
 async function card(name, mode, w, h, draw) {
@@ -85,9 +93,12 @@ ${[...anims.values()].join('\n')}
 ${body}</svg>`;
   await fs.writeFile(new URL(`cards/${name}-${mode}.svg`, dir), svg);
 }
-const title = (cmd, w = 1280) => {
-  const start = 44 + [...cmd].length * 14.5 + 20;
-  let out = text(28, 40, cmd, 24, t.sub);
+const CH = 14.4; // width of one character at font-size 24
+const sqIcon = (x, y) => rect(x, y, 18, t.sq[3]);
+const title = (word, cmd, w = 1280) => {
+  const cmdX = 62 + [...word].length * CH + CH;
+  let out = sqIcon(28, 22) + text(62, 40, word, 24, t.text) + text(cmdX, 40, cmd, 22, t.sub);
+  const start = cmdX + [...cmd].length * 13.2 + 18;
   for (let x = start, i = 0; x < w - (sample ? 170 : 28); x += 18, i++) out += rect(x, 31, 6, t.sq[Math.max(0, 3 - Math.floor(i / 5))]);
   return out;
 };
@@ -95,26 +106,64 @@ const badge = (w, y = 34) => sample ? text(w - 24, y, 'Sample data', 18, t.sub, 
 
 const FONT = { A:'01110 10001 10001 11111 10001 10001 10001', B:'11110 10001 10001 11110 10001 10001 11110', C:'01111 10000 10000 10000 10000 10000 01111', D:'11110 10001 10001 10001 10001 10001 11110', E:'11111 10000 10000 11110 10000 10000 11111', F:'11111 10000 10000 11110 10000 10000 10000', G:'01111 10000 10000 10111 10001 10001 01111', H:'10001 10001 10001 11111 10001 10001 10001', I:'11111 00100 00100 00100 00100 00100 11111', J:'00111 00010 00010 00010 00010 10010 01100', K:'10001 10010 10100 11000 10100 10010 10001', L:'10000 10000 10000 10000 10000 10000 11111', M:'10001 11011 10101 10101 10001 10001 10001', N:'10001 11001 10101 10011 10001 10001 10001', O:'01110 10001 10001 10001 10001 10001 01110', P:'11110 10001 10001 11110 10000 10000 10000', Q:'01110 10001 10001 10001 10101 10010 01101', R:'11110 10001 10001 11110 10100 10010 10001', S:'01111 10000 10000 01110 00001 00001 11110', T:'11111 00100 00100 00100 00100 00100 00100', U:'10001 10001 10001 10001 10001 10001 01110', V:'10001 10001 10001 10001 10001 01010 00100', W:'10001 10001 10001 10101 10101 11011 10001', X:'10001 10001 01010 00100 01010 10001 10001', Y:'10001 10001 01010 00100 00100 00100 00100', Z:'11111 00001 00010 00100 01000 10000 11111' };
 
+const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let x = Math.imul(seed ^ seed >>> 15, 1 | seed); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
+const f1 = v => +v.toFixed(1), cid = v => String(v).replace('.', '_');
+function kf(id, frames) {
+  if (!anims.has(id)) anims.set(id, `@keyframes ${id}{${frames}}.${id}{animation:${id} ${T}s ease-in-out infinite}`);
+  return id;
+}
+// letters appear one by one, and are erased again before the name sinks back into the graph
+function typed(str, size, fill, cx, y, from, step, withIcon = false) {
+  const chars = [...str], cw = size * .6, n = chars.length;
+  const total = n * cw + (withIcon ? 28 : 0), x0 = cx - total / 2;
+  let out = '';
+  if (withIcon) {
+    const cls = kf(`i${cid(from)}`, `0%,${f1(from)}%{opacity:0}${f1(from + 2)}%,${f1(75 + 0)}%{opacity:1}${f1(78)}%,100%{opacity:0}`);
+    out += sqIcon(x0, y - 18).replace('<rect ', `<rect class="${cls}" `);
+  }
+  chars.forEach((ch, i) => {
+    if (ch === ' ') return;
+    const a = f1(from + i * step), b = f1(74 + (n - 1 - i) * .15);
+    const cls = kf(`c${cid(a)}_${cid(b)}`, `0%,${a}%{opacity:0}${f1(a + 1.2)}%,${b}%{opacity:1}${f1(b + 1)}%,100%{opacity:0}`);
+    out += text(x0 + (withIcon ? 28 : 0) + i * cw, y, ch, size, fill, `class="${cls}"`);
+  });
+  return out;
+}
+
 function header() {
   let out = '';
+  const rnd = rng(7);
   const name = cfg.name.toUpperCase().slice(0, 8);
-  const cols = name.length * 6 - 1, s = Math.min(30, Math.floor(1100 / cols));
-  const x0 = Math.round((1280 - cols * s + 3) / 2), y0 = 60;
+  const cols = name.length * 6 - 1, s = Math.min(32, Math.floor(1120 / cols));
+  const x0 = Math.round((1280 - cols * s + 3) / 2), y0 = 56;
+  const shadeOf = () => { const r = rnd(); return r < .4 ? 0 : r < .65 ? 1 : r < .85 ? 2 : 3; };
+  const bright = t.sq[3];
   [...name].forEach((ch, i) => {
     const rows = (FONT[ch] ?? '00000 00000 00000 00000 00000 00000 00000').split(' ');
     for (let c = 0; c < 6; c++) for (let r = 0; r < 7; r++) {
       if (c === 5 && i === name.length - 1) continue;
-      const col = i * 6 + c, x = x0 + col * s, y = y0 + r * s;
-      out += rect(x, y, s - 3, t.sq[(col * 5 + r * 3) % 7 < 4 ? 0 : 1]);
-      if (rows[r][c] === '1') out += rect(x, y, s - 3, t.sq[4], `class="${anim(1.2 + col * .06)}"`);
+      const col = i * 6 + c, x = x0 + col * s, y = y0 + r * s, shade = shadeOf(), from = t.sq[shade];
+      if (rows[r][c] === '1') {
+        // starts as a random contribution square, then slowly turns bright, and sinks back at the end
+        const rs = Math.round(6 + 22 * col / (cols - 1)), fs = Math.round(80 + 6 * col / (cols - 1));
+        const cls = kf(`n${rs}_${fs}_${shade}`, `0%,${rs}%{fill:${from}}${rs + 8}%,${fs}%{fill:${bright}}${fs + 6}%,100%{fill:${from}}`);
+        out += rect(x, y, s - 2, bright, `class="${cls}"`);
+      } else {
+        // the unused squares of the graph fade away one by one while the name lights up
+        const o = Math.round(8 + rnd() * 24), n = Math.round(90 + rnd() * 5);
+        const cls = kf(`u${o}_${n}`, `0%,${o}%{opacity:1}${o + 7}%,${n}%{opacity:0}${n + 4}%,100%{opacity:1}`);
+        out += rect(x, y, s - 2, from, `opacity="0" class="${cls}"`);
+      }
     }
   });
-  out += text(640, y0 + 7 * s + 70, cfg.role, 34, t.text, 'text-anchor="middle"') + text(640, y0 + 7 * s + 115, cfg.location, 24, t.sub, 'text-anchor="middle"');
+  const base = y0 + 7 * s;
+  out += typed(cfg.role, 32, t.text, 640, base + 64, 38, .5);
+  out += typed(cfg.location, 24, t.sub, 640, base + 108, 46, .6, true);
   return out;
 }
 
 function about() {
-  let out = title('$ git log --graph');
+  let out = title('about', 'git log --graph');
   const n = cfg.about.length;
   out += `<rect class="${anim(.3, 'draw')}" x="45" y="88" width="4" height="${(n - 1) * 56}" fill="${t.sq[2]}"/>`;
   cfg.about.forEach(([msg, when], i) => {
@@ -130,7 +179,7 @@ function about() {
 
 function stack() {
   let n = 0;
-  return title('$ cat stack.json') + cfg.stack.map(([group, items], r) => {
+  return title('stack', `ls ~/stack | wc -l   ${cfg.stack.reduce((a, g) => a + g[1].length, 0)}`) + cfg.stack.map(([group, items], r) => {
     const y = 70 + r * 108;
     return text(30, y + 60, group, 22, t.sub) + items.map(([label, slug], i) => {
       const x = 220 + i * 148;
@@ -140,7 +189,7 @@ function stack() {
 }
 
 function stats() {
-  let out = title('$ gh stats', 630) + badge(630);
+  let out = title('stats', 'gh api user', 630) + badge(630);
   [['Commits / yr', data.commits], ['PRs', data.prs], ['Issues', data.issues], ['Stars', data.stars], ['Repos', data.repos]].forEach(([label, v], i) => {
     const blocks = v ? Math.min(10, Math.max(1, Math.round(Math.log2(v + 1)))) : 0;
     const x = 52 + i * 118;
@@ -159,10 +208,10 @@ function languages() {
   const parts = top.map(l => ({ ...l, n: Math.floor(l.size / sum * 100), r: (l.size / sum * 100) % 1 }));
   let left = sum ? 100 - parts.reduce((a, p) => a + p.n, 0) : 0;
   [...parts].sort((a, b) => b.r - a.r).forEach(p => { if (left > 0) { p.n++; left--; } });
-  const tones = [t.sq[3], t.sq[4], t.sq[2], t.sub, t.text, t.sq[1]];
+  const tones = ['#FF5A5E', '#58A6FF', '#F7C948', '#3FB950', '#A371F7', '#8B949E'];
   parts.forEach((p, i) => p.color = tones[i]);
   const cells = parts.flatMap(p => Array(p.n).fill(p.color));
-  let out = title('$ languages', 630) + badge(630);
+  let out = title('languages', 'linguist --breakdown', 630) + badge(630);
   for (let i = 0; i < 100; i++) out += rect(28 + (i % 10) * 31, 68 + Math.floor(i / 10) * 31, 26, cells[i] ?? t.sq[0], `class="${anim(.2 + i * .04)}"`);
   parts.forEach((p, i) => out += rect(372, 100 + i * 44, 18, p.color ?? '#888888') +
     text(400, 116 + i * 44, `${cut(p.name, 11)} ${p.n}%`, 18));
@@ -183,7 +232,7 @@ function streak() {
   const { best, cur, curRange } = streaks();
   const lit = new Map(best.map((d, i) => [d.date, i]));
   const level = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
-  let out = title('$ git log --since=1.year') + badge(1280);
+  let out = title('streak', 'git log --since=1.year') + badge(1280);
   data.weeks.slice(-53).forEach((w, c) => w.forEach(d => {
     const x = 28 + c * 17, y = 72 + d.weekday * 17;
     out += rect(x, y, 13, t.sq[level[d.contributionLevel]]);
@@ -215,10 +264,10 @@ function project(p) {
   return out;
 }
 
-const heading = () => title('$ ls -la ./projects');
+const heading = () => title('projects', 'ls -la ./projects');
 const link = ([label, slug]) => `<g class="${anim(.3, 'fade')}">` + logo(slug, label, 56, 28, 40) + text(116, 58, label, 26) + '</g>';
 function footer() {
-  let out = title('$ git push origin main');
+  let out = title('deploy', 'git push origin main');
   for (let i = 0; i < 60; i++) out += rect(32 + i * 20.3, 74, 16, t.sq[0]) + rect(32 + i * 20.3, 74, 16, t.sq[3], `class="${anim(.5 + i * .08)}"`);
   return out + `<g class="${anim(6, 'fade')}">` + text(32, 132, 'Everything up-to-date', 22, t.sub) + '</g>';
 }
