@@ -3,4 +3,4 @@
 @keyframes fade2_5{0%,2.5%{opacity:0}7.5%,94%{opacity:1;transform:none}100%{opacity:0}}.fade2_5{animation:fade2_5 12s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <rect x="1" y="1" width="298" height="86" rx="24" fill="#0A0F1A" stroke="#1B2A44" stroke-width="2"/>
-<g class="fade2_5"><rect x="56" y="28" width="40" height="40" rx="6" fill="none" stroke="#F0F6FF" stroke-width="2"/><text x="76" y="55.2" font-size="20" fill="#F0F6FF" text-anchor="middle">in</text><text x="116" y="58" font-size="26" fill="#F0F6FF" >LinkedIn</text></g></svg>
+<g class="fade2_5"><rect x="56" y="28" width="40" height="40" rx="6" fill="none" stroke="#0A66C2" stroke-width="2"/><text x="76" y="55.2" font-size="20" fill="#0A66C2" text-anchor="middle">in</text><text x="116" y="58" font-size="26" fill="#F0F6FF" >LinkedIn</text></g></svg>
