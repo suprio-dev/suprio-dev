@@ -1,4 +1,3 @@
-
 {
   "username": "suprio-dev",
   "name": "SUPRIO",
@@ -59,6 +58,10 @@
         [
           "Axios",
           "axios"
+        ],
+        [
+          "Redux Toolkit",
+          "redux"
         ]
       ]
     ],
@@ -143,34 +146,48 @@
       ]
     ]
   ],
-  
-"projects": [
-      {
-    "repo": "RecipeFinder",
-    "title": "Recipe Finder",
-    "description": "A responsive recipe discovery app built with React, Vite, Tailwind CSS and Axios.",
-    "tags": ["React", "Vite", "Tailwind"]
-  },
-  {
-    "repo": "Pop-the-Beast-",
-    "title": "Pop the Beast",
-    "description": "A fast-paced arcade game where players pop appearing creatures, earn points and beat the countdown timer.",
-    "tags": ["HTML", "Tailwind", "JavaScript"]
-  },
-  {
-    "repo": "Zippy-Store",
-    "title": "Zippy Store",
-    "description": "A responsive e-commerce web app with product search, category filtering, wishlist and cart functionality.",
-    "tags": ["HTML", "Tailwind", "JavaScript"]
-  },
-  {
-    "repo": "nextup.dev",
-    "title": "nextup.dev",
-    "description": "A minimal React + Vite task management app with todo editing, progress tracking and localStorage persistence.",
-    "tags": ["React", "Vite", "CSS"]
-  }
-]
-,
+  "projects": [
+    {
+      "repo": "RecipeFinder",
+      "title": "Recipe Finder",
+      "description": "A responsive recipe discovery app built with React, Vite, Tailwind CSS and Axios.",
+      "tags": [
+        "React",
+        "Vite",
+        "Tailwind"
+      ]
+    },
+    {
+      "repo": "Pop-the-Beast-",
+      "title": "Pop the Beast",
+      "description": "A fast-paced arcade game where players pop appearing creatures, earn points and beat the countdown timer.",
+      "tags": [
+        "HTML",
+        "Tailwind",
+        "JavaScript"
+      ]
+    },
+    {
+      "repo": "Zippy-Store",
+      "title": "Zippy Store",
+      "description": "A responsive e-commerce web app with product search, category filtering, wishlist and cart functionality.",
+      "tags": [
+        "HTML",
+        "Tailwind",
+        "JavaScript"
+      ]
+    },
+    {
+      "repo": "nextup.dev",
+      "title": "nextup.dev",
+      "description": "A minimal React + Vite task management app with todo editing, progress tracking and localStorage persistence.",
+      "tags": [
+        "React",
+        "Vite",
+        "CSS"
+      ]
+    }
+  ],
   "links": [
     [
       "Instagram",
