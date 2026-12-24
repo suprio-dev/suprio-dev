@@ -170,16 +170,6 @@
       ]
     },
     {
-      "repo": "Pop-the-Beast-",
-      "title": "Pop the Beast",
-      "description": "A fast-paced arcade game where players pop appearing creatures, earn points and beat the countdown timer.",
-      "tags": [
-        "HTML",
-        "Tailwind",
-        "JavaScript"
-      ]
-    },
-    {
       "repo": "Zippy-Store",
       "title": "Zippy Store",
       "description": "A responsive e-commerce web app with product search, category filtering, wishlist and cart functionality.",
@@ -197,6 +187,15 @@
         "React",
         "Vite",
         "CSS"
+      ]
+    },
+    {
+      "repo": "wishly",
+      "title": "Wishly",
+      "description": "A birthday greeting app to create personalised cards, celebrate with animations and share them via custom links.",
+      "tags": [
+        "CSS",
+        "Animations"
       ]
     }
   ],
