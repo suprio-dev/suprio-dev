@@ -49,7 +49,7 @@
       ]
     ],
     [
-      "Libraries",
+      "Libraries & UI",
       [
         [
           "React Router",
@@ -62,11 +62,23 @@
         [
           "Redux Toolkit",
           "redux"
+        ],
+        [
+          "Lucide React",
+          "lucide"
+        ],
+        [
+          "shadcn/ui",
+          "shadcnui"
+        ],
+        [
+          "Radix UI",
+          "radixui"
         ]
       ]
     ],
     [
-      "Backend + DB",
+      "Backend & DB",
       [
         [
           "Node.js",
