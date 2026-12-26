@@ -219,6 +219,15 @@ function languages() {
   return out;
 }
 
+function portfolio() {
+  const host = cfg.portfolio.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  const blue = cat('blue'), violet = cat('purple');
+  let out = `<g class="${anim(.2, 'fade')}"><path transform="translate(44 26) scale(2.1)" d="${lineIcons['GitHub Pages']}" fill="none" stroke="${blue}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>` +
+    text(116, 46, 'portfolio', 30, t.text) + text(116, 76, host, 22, mix(blue, violet, .5)) + '</g>';
+  for (let i = 0; i < 22; i++) out += rect(840 + i * 19, 40, 14, mix(blue, violet, i / 21), `class="${anim(.4 + i * .07)}"`);
+  return out;
+}
+
 function streaks() {
   const days = data.weeks.flat();
   let best = [], run = [];
@@ -295,11 +304,15 @@ async function everything(mode) {
 }
 for (const mode of ['light', 'dark']) await card('profile', mode, 1280, height, everything);
 // social buttons are separate small images, because only those can be clicked on GitHub
+if (cfg.portfolio) for (const mode of ['light', 'dark']) await card('portfolio', mode, 1280, 100, portfolio);
 for (const [i, l] of cfg.links.entries()) for (const mode of ['light', 'dark']) await card(`link${i}`, mode, 300, 88, () => link(l));
 
 const readme = `<p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/profile-dark.svg"><img src="profile/cards/profile-light.svg" width="100%" alt="${esc(`${cfg.name}, ${cfg.role}, ${cfg.location}`)}"></picture>
 </p>
+${cfg.portfolio ? `<p align="center">
+<a href="${esc(cfg.portfolio)}"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/portfolio-dark.svg"><img src="profile/cards/portfolio-light.svg" width="100%" alt="Portfolio website"></picture></a>
+</p>` : ''}
 <p align="center">
 ${cfg.links.map((l, i) => `<a href="${esc(l[2])}"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link${i}-dark.svg"><img src="profile/cards/link${i}-light.svg" width="23%" alt="${esc(l[0])}"></picture></a>`).join(' ')}
 </p>
