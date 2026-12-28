@@ -170,27 +170,24 @@ function header() {
   out += typed(cfg.location, 24, t.sub, 640, base + 108, 46, .6, true);
 
   if (cfg.portfolio) {
-    // ring of contribution squares around a pill, then the label types in
-    const bx = 380, by = base + 150, bw = 520, bh = 74, step = 11, sq = 8;
-    const blue = cat('blue'), violet = cat('purple'), pts = [];
-    for (let x = bx; x <= bx + bw - sq; x += step) pts.push([x, by]);
-    for (let y = by + step; y <= by + bh - sq - step; y += step) pts.push([bx + bw - sq, y]);
-    for (let x = bx + bw - sq; x >= bx; x -= step) pts.push([x, by + bh - sq]);
-    for (let y = by + bh - sq - step; y > by; y -= step) pts.push([bx, y]);
-    pts.forEach(([x, y], i) => {
-      const a = f1(52 + i * (14 / pts.length));
-      const cls = kf(`r${cid(a)}`, `0%,${a}%{opacity:0}${f1(a + 2)}%,76%{opacity:1}82%,100%{opacity:0}`);
-      out += rect(x, y, sq, mix(blue, violet, i / (pts.length - 1)), `class="${cls}"`);
-    });
-    const str = 'view my portfolio', n = str.length, size = 30, cw = size * .6, tx = bx + 46;
-    out += typed(str, size, i => mix(blue, violet, i / (n - 1)), tx + n * cw / 2, by + 47, 62, .5);
-    // small pixel arrow on the right of the pill
-    ['00100', '00010', '11111', '00010', '00100'].forEach((row, r) => [...row].forEach((v, c) => {
-      if (v !== '1') return;
-      const a = f1(66 + (c + r) * .4);
-      const cls = kf(`ar${cid(a)}`, `0%,${a}%{opacity:0}${f1(a + 2)}%,76%{opacity:1}82%,100%{opacity:0}`);
-      out += rect(bx + bw - 100 + c * 10, by + (bh - 48) / 2 + r * 10, 8, mix(blue, violet, (c + r) / 8), `class="${cls}"`);
-    }));
+    // a floating gradient button: it stays visible all the time, bobs gently, glows and has a moving shine
+    const bw = 420, bh = 66, bx = 640 - bw / 2, by = base + 150, c1 = '#1F6FEB', c2 = '#8250DF';
+    anims.set('pfloat', '@keyframes pfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}.pfloat{animation:pfloat 3s ease-in-out infinite}');
+    anims.set('pshine', '@keyframes pshine{0%,45%{transform:translateX(-160px)}100%{transform:translateX(620px)}}.pshine{animation:pshine 3.6s ease-in-out infinite}');
+    anims.set('pnudge', '@keyframes pnudge{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}.pnudge{animation:pnudge 1.4s ease-in-out infinite}');
+    anims.set('pglow', '@keyframes pglow{0%,100%{opacity:.3}50%{opacity:.7}}.pglow{animation:pglow 3s ease-in-out infinite}');
+    const label = 'view my portfolio', tw = [...label].length * 28 * .6, total = tw + 44, tx = 640 - total / 2, ty = by + bh / 2 + 9;
+    out += `<defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>` +
+      `<linearGradient id="ps" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>` +
+      `<clipPath id="pclip"><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="${bh / 2}"/></clipPath>` +
+      `<filter id="pblur" x="-30%" y="-90%" width="160%" height="280%"><feGaussianBlur stdDeviation="12"/></filter></defs>`;
+    out += `<g class="pfloat">` +
+      `<rect class="pglow" x="${bx + 12}" y="${by + 14}" width="${bw - 24}" height="${bh}" rx="${bh / 2}" fill="url(#pg)" filter="url(#pblur)"/>` +
+      `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="${bh / 2}" fill="url(#pg)"/>` +
+      `<g clip-path="url(#pclip)"><rect class="pshine" x="${bx}" y="${by}" width="90" height="${bh}" fill="url(#ps)"/></g>` +
+      text(tx, ty, label, 28, '#FFFFFF') +
+      `<g class="pnudge"><path transform="translate(${tx + tw + 18} ${by + bh / 2})" d="M0 0H22M14 -8L22 0L14 8" stroke="#FFFFFF" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>` +
+      `</g>`;
   }
   return out;
 }
