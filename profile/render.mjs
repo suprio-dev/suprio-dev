@@ -168,6 +168,30 @@ function header() {
   const base = y0 + 7 * s;
   out += typed(cfg.role, 32, t.text, 640, base + 64, 38, .5);
   out += typed(cfg.location, 24, t.sub, 640, base + 108, 46, .6, true);
+
+  if (cfg.portfolio) {
+    // ring of contribution squares around a pill, then the label types in
+    const bx = 380, by = base + 150, bw = 520, bh = 74, step = 11, sq = 8;
+    const blue = cat('blue'), violet = cat('purple'), pts = [];
+    for (let x = bx; x <= bx + bw - sq; x += step) pts.push([x, by]);
+    for (let y = by + step; y <= by + bh - sq - step; y += step) pts.push([bx + bw - sq, y]);
+    for (let x = bx + bw - sq; x >= bx; x -= step) pts.push([x, by + bh - sq]);
+    for (let y = by + bh - sq - step; y > by; y -= step) pts.push([bx, y]);
+    pts.forEach(([x, y], i) => {
+      const a = f1(52 + i * (14 / pts.length));
+      const cls = kf(`r${cid(a)}`, `0%,${a}%{opacity:0}${f1(a + 2)}%,76%{opacity:1}82%,100%{opacity:0}`);
+      out += rect(x, y, sq, mix(blue, violet, i / (pts.length - 1)), `class="${cls}"`);
+    });
+    const str = 'view my portfolio', n = str.length, size = 30, cw = size * .6, tx = bx + 46;
+    out += typed(str, size, i => mix(blue, violet, i / (n - 1)), tx + n * cw / 2, by + 47, 62, .5);
+    // small pixel arrow on the right of the pill
+    ['00100', '00010', '11111', '00010', '00100'].forEach((row, r) => [...row].forEach((v, c) => {
+      if (v !== '1') return;
+      const a = f1(66 + (c + r) * .4);
+      const cls = kf(`ar${cid(a)}`, `0%,${a}%{opacity:0}${f1(a + 2)}%,76%{opacity:1}82%,100%{opacity:0}`);
+      out += rect(bx + bw - 100 + c * 10, by + (bh - 48) / 2 + r * 10, 8, mix(blue, violet, (c + r) / 8), `class="${cls}"`);
+    }));
+  }
   return out;
 }
 
@@ -222,20 +246,6 @@ function languages() {
   let out = title('languages', 'linguist --breakdown', 630) + badge(630);
   for (let i = 0; i < 100; i++) out += rect(28 + (i % 10) * 31, 68 + Math.floor(i / 10) * 31, 26, cells[i] ?? t.sq[0], `class="${anim(.2 + i * .04)}"`);
   parts.forEach((p, i) => out += rect(372, 100 + i * 44, 18, p.color) + text(400, 116 + i * 44, `${cut(p.name, 11)} ${p.n}%`, 18));
-  return out;
-}
-
-function portfolio() {
-  const blue = cat('blue'), violet = cat('purple');
-  const str = 'view my portfolio', n = str.length, size = 34, cw = size * .6, left = 132;
-  let out = `<g class="${anim(.2, 'fade')}"><path transform="translate(44 34) scale(2.2)" d="${lineIcons['GitHub Pages']}" fill="none" stroke="${blue}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
-  out += typed(str, size, i => mix(blue, violet, i / (n - 1)), left + n * cw / 2, 64, 4, 1.6);
-  out += typed('$ open ./portfolio', 20, t.sub, left + 18 * 12 / 2, 98, 30, 1.1);
-  for (let i = 0; i < 18; i++) out += rect(700 + i * 22, 52, 14, mix(blue, violet, i / 17), `class="${anim(1 + i * .12)}"`);
-  // pixel arrow that pulses, so it reads as a button
-  ['00100', '00010', '11111', '00010', '00100'].forEach((row, r) => [...row].forEach((v, c) => {
-    if (v === '1') out += rect(1120 + c * 22, 20 + r * 22, 18, mix(blue, violet, (c + r) / 8), `class="${anim(3 + c * .15 + r * .1)}"`);
-  }));
   return out;
 }
 
@@ -298,7 +308,7 @@ await fs.rm(new URL('cards/', dir), { recursive: true, force: true });
 await fs.mkdir(new URL('cards/', dir), { recursive: true });
 
 const sections = [
-  [420, [header]], [96 + cfg.about.length * 56, [about]], [80 + cfg.stack.length * 108, [stack]],
+  [540, [header]], [96 + cfg.about.length * 56, [about]], [80 + cfg.stack.length * 108, [stack]],
   [410, [stats, languages]], [270, [streak]], [70, [heading]],
   [216, projects.slice(0, 2).map(p => () => project(p))],
   [228, projects.slice(2, 4).map(p => () => project(p))],
@@ -315,15 +325,11 @@ async function everything(mode) {
 }
 for (const mode of ['light', 'dark']) await card('profile', mode, 1280, height, everything);
 // social buttons are separate small images, because only those can be clicked on GitHub
-if (cfg.portfolio) for (const mode of ['light', 'dark']) await card('portfolio', mode, 1280, 130, portfolio);
 for (const [i, l] of cfg.links.entries()) for (const mode of ['light', 'dark']) await card(`link${i}`, mode, 300, 88, () => link(l));
 
 const readme = `<p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/profile-dark.svg"><img src="profile/cards/profile-light.svg" width="100%" alt="${esc(`${cfg.name}, ${cfg.role}, ${cfg.location}`)}"></picture>
+${cfg.portfolio ? `<a href="${esc(cfg.portfolio)}">` : ''}<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/profile-dark.svg"><img src="profile/cards/profile-light.svg" width="100%" alt="${esc(`${cfg.name}, ${cfg.role}, ${cfg.location}. View my portfolio`)}"></picture>${cfg.portfolio ? '</a>' : ''}
 </p>
-${cfg.portfolio ? `<p align="center">
-<a href="${esc(cfg.portfolio)}"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/portfolio-dark.svg"><img src="profile/cards/portfolio-light.svg" width="100%" alt="Portfolio website"></picture></a>
-</p>` : ''}
 <p align="center">
 ${cfg.links.map((l, i) => `<a href="${esc(l[2])}"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link${i}-dark.svg"><img src="profile/cards/link${i}-light.svg" width="23%" alt="${esc(l[0])}"></picture></a>`).join(' ')}
 </p>
